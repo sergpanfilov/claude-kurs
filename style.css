@@ -1,0 +1,126 @@
+/* Claude: курсы — общий стиль. Одна колонка чтения; уроки содержат только разметку. */
+:root{
+  --bg:#F4F1EA; --surface:#FFFFFF; --ink:#1D1B16; --muted:#6A655A; --line:#DDD6C7;
+  --accent:#9A4A1F; --accent-soft:#F3E1D3; --cool:#1F5E6B; --cool-soft:#DCECEE;
+  --good:#2C6E3F; --good-soft:#DFEEDF; --warn:#8A6A00; --warn-soft:#F5ECC8;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16140F; --surface:#211E17; --ink:#ECE7DB; --muted:#A39C8C; --line:#3A352A;
+  --accent:#E79A66; --accent-soft:#3A2618; --cool:#7CC3CF; --cool-soft:#17323A;
+  --good:#7CC98F; --good-soft:#1B3322; --warn:#E3C45A; --warn-soft:#3A3113; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16140F; --surface:#211E17; --ink:#ECE7DB; --muted:#A39C8C; --line:#3A352A;
+  --accent:#E79A66; --accent-soft:#3A2618; --cool:#7CC3CF; --cool-soft:#17323A;
+  --good:#7CC98F; --good-soft:#1B3322; --warn:#E3C45A; --warn-soft:#3A3113; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 18px 48px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font:600 15px var(--f-display);color:var(--ink);text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:15px}
+.tools a{color:var(--muted);text-decoration:none}
+.tools a:hover{color:var(--accent)}
+#themeBtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;width:38px;height:38px;font-size:17px;cursor:pointer}
+
+.eyebrow{font-size:14px;color:var(--muted);margin:0 0 10px;letter-spacing:.01em}
+.eyebrow a{color:inherit}
+h1{font:600 clamp(25px,5.4vw,36px)/1.2 var(--f-display);margin:0 0 14px;letter-spacing:-.01em}
+h2{font:600 21px/1.3 var(--f-display);margin:38px 0 10px}
+h3{font:600 17px/1.35 var(--f-body);margin:22px 0 6px}
+.lead{font-size:19px;line-height:1.5;color:var(--muted);margin:0 0 24px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:1.35em}
+li{margin:0 0 6px}
+code{font:.88em var(--f-mono);background:var(--accent-soft);padding:.08em .32em;border-radius:5px;overflow-wrap:anywhere}
+kbd{font:.85em var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em;background:var(--surface);white-space:nowrap}
+b,strong{font-weight:600}
+
+.hook{font-size:18px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 22px}
+
+/* плашки с постоянным смыслом */
+.box{border-radius:12px;padding:16px 18px;margin:22px 0;background:var(--surface);border:1px solid var(--line)}
+.box>:last-child{margin-bottom:0}
+.box h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+.box.now{background:var(--cool-soft);border-color:transparent}
+.box.now h3{color:var(--cool)}
+.box.try{border:2px solid var(--accent)}
+.box.try h3{color:var(--accent)}
+.box.key{background:var(--good-soft);border-color:transparent}
+.box.key h3{color:var(--good)}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+
+/* запрос для копирования */
+.copy{position:relative;margin:12px 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;font:14.5px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.copy .cbtn{float:right;margin:-4px -6px 6px 10px;font:500 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:5px 10px;cursor:pointer}
+.copy .cbtn.ok{color:var(--good);border-color:var(--good)}
+
+/* таблицы */
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* справочная часть */
+details.more,details.ref{border-top:1px solid var(--line);margin:18px 0 0;padding:12px 0 0}
+details.more summary,details.ref summary{cursor:pointer;font-weight:600;color:var(--muted)}
+details[open] summary{margin-bottom:10px}
+.src{font-size:14.5px;color:var(--muted)}
+
+.done-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:32px 0 8px}
+button.primary{font:600 16px var(--f-body);background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;min-height:44px}
+:root[data-theme="dark"] button.primary{color:#1b130d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#1b130d}}
+button.primary.is-done{background:var(--good-soft);color:var(--good)}
+#doneNote{color:var(--muted);font-size:15px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px}
+.pager .next{font-weight:600;margin-left:auto;text-align:right}
+
+/* главная */
+.resume{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 8px}
+.resume:empty{display:none}
+.course{margin-top:44px}
+.course h2{font-size:24px;margin:0 0 8px}
+.cdesc{color:var(--muted);margin-bottom:6px}
+.cmeta{font-size:14.5px;color:var(--muted)}
+.module{margin-top:26px}
+.module h3{font:600 15px var(--f-display);margin:0 0 4px}
+.mdesc{font-size:15px;color:var(--muted);margin:0 0 10px}
+ol.lessons{list-style:none;padding:0;margin:0;counter-reset:none}
+ol.lessons li{display:flex;gap:10px 14px;align-items:flex-start;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+ol.lessons li.done{border-color:var(--good)}
+ol.lessons li.done a b::before{content:"✓ ";color:var(--good)}
+ol.lessons a{text-decoration:none;color:var(--ink);flex:1;min-width:0}
+ol.lessons a b{display:block}
+ol.lessons a:hover b{color:var(--accent)}
+.ll{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tags i{font-style:normal}
+.gap{border-radius:999px;padding:2px 9px}
+.gap.g0{background:var(--accent-soft);color:var(--accent)}
+.gap.g1{background:var(--warn-soft);color:var(--warn)}
+.gap.g2{background:var(--good-soft);color:var(--good)}
+@media (max-width:520px){ol.lessons li{flex-direction:column}.tags{flex-direction:row;align-items:center;gap:8px}}
+
+/* полоски профиля */
+.bars{margin:10px 0 18px}
+.bars div{display:grid;grid-template-columns:minmax(0,11rem) 1fr 4.5rem;gap:10px;align-items:center;font-size:15px;margin:5px 0}
+.bars span.b{height:10px;border-radius:5px;background:var(--cool);min-width:2px}
+.bars span.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.foot p{margin:0 0 6px}
+
+/* команды в таблицах не рвём посреди слова */
+td code{overflow-wrap:normal;word-break:normal}
+td:first-child code{white-space:nowrap}
+@media (max-width:520px){th,td{padding:8px 7px}table{font-size:15px}}

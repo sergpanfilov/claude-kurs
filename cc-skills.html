@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Навыки и свои команды · Claude Code</title>
+<meta name="description" content="Вы превратите повторяющуюся работу в команду из одного слова.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-skills" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Чтобы не повторять дважды · урок 6 из 16 · 15 мин</p>
+<h1>Навыки и свои команды</h1>
+<p class="lead">Вы превратите повторяющуюся работу в команду из одного слова.</p>
+<p class="hook">Чтобы завести на сервере новый проект, нужно выполнить пять правил из общего файла: папка, паспорт, журнал изменений, строка в реестре, строка в списке проектов. Claude читает эти правила в каждой сессии — хотя проект заводится раз в две недели.</p>
+
+<h2>Что такое навык</h2>
+<p><b>Навык</b> (skill) — папка с файлом <code>SKILL.md</code>: название, одна-две фразы «когда применять» и сама инструкция. Рядом могут лежать образцы и готовые скрипты.</p>
+<p>Главное свойство: в контексте постоянно находится только название и описание. Сама инструкция загружается в тот момент, когда навык понадобился. Это и есть ответ на вопрос из прошлого урока — куда девать порядок действий, который нужен редко.</p>
+<p>Навык запускается двумя способами:</p>
+<ul>
+<li><b>вами</b> — командой с косой чертой: <code>/novyj-proekt кофемолка</code>;</li>
+<li><b>самим Claude</b> — когда задача подходит под описание.</li>
+</ul>
+<p>Прежние «свои команды» теперь то же самое, что навыки. Если навык должен запускаться только по вашему слову (например, публикация сайта), в его начале ставится строка <code>disable-model-invocation: true</code>.</p>
+
+<div class="tw"><table>
+<tr><th>Где лежит</th><th>Кому доступен</th></tr>
+<tr><td><code>~/.claude/skills/имя/</code></td><td>всем вашим проектам</td></tr>
+<tr><td><code>.claude/skills/имя/</code> в проекте</td><td>только этому проекту; хранится в git</td></tr>
+</table></div>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Своих навыков — <b>один</b>, и тот получен готовым (исследование родословной). Написанных нами — ноль. Встроенные навыки Claude вызывал 12 раз. Всё, что могло бы быть навыком, сейчас либо записано в CLAUDE.md и читается всегда, либо объясняется заново словами.</p>
+</div>
+
+<h2>Кандидаты из нашей работы</h2>
+<div class="tw"><table>
+<tr><th>Навык</th><th>Что делает</th><th>Откуда</th></tr>
+<tr><td><code>/novyj-proekt</code></td><td>Заводит папку, паспорт, журнал, git, строки в реестре и в списке проектов.</td><td>правила 2, 4, 6, 7</td></tr>
+<tr><td><code>/sohrani</code></td><td>Коммит только своих файлов с понятным описанием и строка в журнале.</td><td>правило 9</td></tr>
+<tr><td><code>/razvilka</code></td><td>Таблица «вариант / цена / экономия / риск», рекомендация, потом вопрос.</td><td>«сначала цифры»</td></tr>
+<tr><td><code>/proverka</code></td><td>Прогоняет проверочные списки проекта, смотрит, что изменилось, отчитывается «прошло / не прошло» с доказательствами.</td><td>урок <a href="cc-task.html">про постановку</a></td></tr>
+</table></div>
+<p>Курс Anthropic советует начинать именно с навыка проверки: он окупается при каждой задаче.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Навык не пишут руками — его просят написать и потом читают.</p>
+<pre class="copy">Создай навык ~/.claude/skills/novyj-proekt. Он заводит новый проект на сервере по правилам 2, 4, 6 и 7 из ~/.claude/CLAUDE.md. Название проекта приходит аргументом. Запускаться должен только по моей команде. В конце навык показывает список созданного и изменённого. Покажи мне текст SKILL.md простыми словами до сохранения.</pre>
+<p>После этого соответствующие правила в общем файле можно сократить до одной строки: «новый проект — навыком /novyj-proekt».</p>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Навык — порядок действий, который загружается только когда нужен.</li>
+<li>Описание «когда применять» решает, сработает ли навык сам.</li>
+<li>Первый навык — проверка результата; второй — то, что вы объясняете чаще всего.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/introduction-to-agent-skills">Academy: «Введение в навыки агента»</a> — 6 уроков, час.</li>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/verification-skills">Academy: «Навыки проверки»</a> — 5 минут.</li>
+<li><a href="https://code.claude.com/docs/en/skills">Документация: навыки</a> — все настройки; список навыков в сессии — <code>/skills</code>.</li>
+<li><a href="https://github.com/anthropics/skills">Открытые навыки Anthropic</a> — образцы для подражания.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-memory.html">← Память и правила: CLAUDE.md</a><a class="next" href="cc-hooks.html">Дальше: Хуки: то, что выполняется всегда →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

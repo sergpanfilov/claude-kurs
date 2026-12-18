@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Агенты на платформе · Claude Platform</title>
+<meta name="description" content="Вы разберётесь в трёх способах построить агента и поймёте, какой из них нужен нашим ботам.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-agents" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Самостоятельнее · урок 9 из 10 · 12 мин</p>
+<h1>Агенты на платформе</h1>
+<p class="lead">Вы разберётесь в трёх способах построить агента и поймёте, какой из них нужен нашим ботам.</p>
+<p class="hook">Слово «агент» звучит как отдельный вид программ. На деле это один и тот же круг из трёх шагов — и вопрос только в том, кто его крутит и на чьей машине.</p>
+
+<h2>Агент — это круг</h2>
+<p>Из урока <a href="cp-structured.html">про инструменты</a>: модель просит вызвать инструмент, получает результат, думает, просит следующий. <b>Агент</b> — программа, которая повторяет этот круг, пока модель не скажет «готово». Отличие от обычного запроса одно: <b>следующий шаг выбирает модель, а не программист</b>.</p>
+<p>Отсюда первый вопрос из курса Anthropic: а нужен ли агент?</p>
+<div class="tw"><table>
+<tr><th>Устройство</th><th>Кто решает, что дальше</th><th>Наш пример</th></tr>
+<tr><td>Один запрос</td><td>никто: шаг один</td><td>разбор находки</td></tr>
+<tr><td>Цепочка</td><td>программа: шаги известны заранее</td><td>новости: собрать → оценить → отобрать → написать</td></tr>
+<tr><td>Агент</td><td>модель</td><td>ответ на вопрос о проекте: что прочитать, решает сама</td></tr>
+</table></div>
+<p>Правило: начинать с самого простого. Цепочка дешевле, предсказуемее и проще в проверке. Агент нужен, когда шаги заранее неизвестны.</p>
+
+<h2>Три способа построить агента</h2>
+<div class="tw"><table>
+<tr><th>Способ</th><th>Кто крутит круг</th><th>Где работает</th><th>Когда</th></tr>
+<tr><td>Свой круг</td><td>наша программа</td><td>у нас</td><td>Инструментов мало, нужен полный контроль. Так устроен ответчик мастерской.</td></tr>
+<tr><td>Agent SDK</td><td>движок Claude Code как деталь</td><td>у нас</td><td>Нужны файлы, команды, помощники, хуки — всё, что умеет Claude Code. Наши запуски <code>claude -p</code> — простейший вид этого способа.</td></tr>
+<tr><td>Управляемые агенты (Managed Agents)</td><td>Anthropic</td><td>на машинах Anthropic, в закрытой «песочнице»</td><td>Долгая работа, которая не должна зависеть от нашего сервера.</td></tr>
+</table></div>
+<p>Управляемые агенты пока в пробном статусе. Их главное для нас свойство — оно же главное ограничение: работа идёт не у нас. Агент не видит сервер, зато и не останавливается, когда дома нет света.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Один запрос и цепочка — основа наших ботов, и это правильно. Агенты у нас двух видов: свой круг в ответчике мастерской (по API) и запуск Claude Code без окна в модуле «спросить проект» (по подписке). Agent SDK как библиотеку и управляемых агентов не использовали.</p>
+</div>
+
+<h2>Что из этого нужно нам</h2>
+<ul>
+<li><b>Ничего не переделывать.</b> Боты решают свои задачи самым простым подходящим способом.</li>
+<li><b>Agent SDK</b> понадобится, когда боту нужно будет вмешиваться в ход работы: показать вам шаг и ждать кнопки посреди задачи, а не только в конце.</li>
+<li><b>Управляемые агенты</b> — кандидат для задач вне сервера: еженедельное исследование рынка, проверка ссылок в курсах. Сначала стоит попробовать более простое — облачную задачу из <a href="cc-schedule.html">урока про расписание</a>.</li>
+</ul>
+<p>К агенту на платформе можно подключать те же расширения, что и в Claude Code: сервисы по стандарту MCP (только удалённые) и навыки.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Привычка на будущее: к каждой новой задаче для бота — один вопрос.</p>
+<pre class="copy">Новая задача для бота: [описание]. Прежде чем проектировать, ответь: известны ли шаги заранее? Если да — предложи цепочку из отдельных запросов и покажи её. Если нет — объясни, какое именно решение приходится оставить модели и почему его нельзя записать правилом. Сравни цену и риск обоих вариантов.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Агент — круг «попросила, получила, подумала», где следующий шаг выбирает модель.</li>
+<li>Шаги известны заранее — нужна цепочка, а не агент.</li>
+<li>Три способа отличаются тем, кто крутит круг и на чьей машине.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/tutorials/one-request-a-workflow-or-an-agent">Academy: «Один запрос, цепочка или агент»</a> — короткий разбор выбора.</li>
+<li><a href="https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents">Academy: «Что такое управляемые агенты»</a> — 7 минут.</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Статья Anthropic «Как строить действенных агентов»</a> — первоисточник правила «начинай с простого».</li>
+<li><a href="https://platform.claude.com/docs/en/managed-agents/overview">Документация: управляемые агенты</a> и <a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-files.html">← Документы и цитаты</a><a class="next" href="cp-console.html">Дальше: Консоль и деньги →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

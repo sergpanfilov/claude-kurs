@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наш профиль работы с Claude</title>
+<meta name="description" content="Чем мы пользуемся в Claude Code и Claude Platform, а чем нет.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="profile">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson"><p class="eyebrow">Отправная точка обоих курсов</p>
+<h1>Наш профиль: чем мы пользуемся, а чем нет</h1>
+<p class="lead">Снимок сделан 18.12.2026 по истории сессий Claude Code на домашнем сервере: 450 файлов сессий за три месяца, около 1 900 запросов, два десятка проектов. Никаких оценок — только счёт.</p>
+
+<p class="hook">Главное наблюдение: мы пользуемся Claude Code как очень сильным исполнителем в одном длинном разговоре. Почти всё, что делает его <em>настраиваемой системой</em> — свои навыки, команды, план-режим, возврат назад, подключённые сервисы, расписание — лежит нетронутым.</p>
+
+<h2>Что делает Claude в наших сессиях</h2>
+<p>Число вызовов инструментов за всё время. Чем длиннее полоска, тем чаще.</p>
+<div class="bars">
+  <div><span>Команды в терминале</span><span class="b" style="width:100%"></span><span class="n">22 824</span></div>
+  <div><span>Чтение файлов</span><span class="b" style="width:22.5%"></span><span class="n">5 146</span></div>
+  <div><span>Чтение веб-страниц</span><span class="b" style="width:8.8%"></span><span class="n">2 016</span></div>
+  <div><span>Поиск в интернете</span><span class="b" style="width:6.1%"></span><span class="n">1 389</span></div>
+  <div><span>Запись файлов</span><span class="b" style="width:3.2%"></span><span class="n">719</span></div>
+  <div><span>Запуск помощников</span><span class="b" style="width:1.6%"></span><span class="n">355</span></div>
+  <div><span>Точечная правка</span><span class="b" style="width:1.2%"></span><span class="n">271</span></div>
+  <div><span>Вопрос с вариантами</span><span class="b" style="width:0.3%"></span><span class="n">18</span></div>
+  <div><span>Навыки (Skills)</span><span class="b" style="width:0.2%"></span><span class="n">12</span></div>
+</div>
+<p>Сильная сторона видна сразу: много проверки по первоисточникам (3 400 обращений в интернет) и самостоятельной работы руками в терминале.</p>
+
+<h2>Что делаете вы</h2>
+<div class="tw"><table>
+<tr><th>Что</th><th class="num">Сколько</th><th>Что это значит</th></tr>
+<tr><td>Запросов в сессиях</td><td class="num">≈ 1 900</td><td>Половина короче 58 знаков — вы ставите задачи коротко и доверяете.</td></tr>
+<tr><td>Команд со слэшем</td><td class="num">≈ 20</td><td>Почти все — <code>/model</code>. Ни одного <code>/context</code>, <code>/compact</code>, <code>/clear</code>, <code>/rewind</code>, <code>/resume</code>, <code>/memory</code>, <code>/permissions</code>.</td></tr>
+<tr><td>Режим разрешений</td><td class="num">99 % auto</td><td>План-режим не включался ни разу.</td></tr>
+<tr><td>Картинок и снимков экрана</td><td class="num">196</td><td>Этим пользуемся хорошо.</td></tr>
+<tr><td>Упоминаний файла через <code>@</code></td><td class="num">7</td><td>Обычно Claude ищет файл сам — это дольше и дороже.</td></tr>
+<tr><td>Автосжатий разговора</td><td class="num">89</td><td>Длинные сессии: в восьми самых длинных по 84–126 запросов. После сжатия детали теряются.</td></tr>
+<tr><td>Запросов со словом «лимит»</td><td class="num">25</td><td>Лимит подписки — постоянная забота. Половина курса так или иначе про экономию.</td></tr>
+<tr><td>«Я же говорил», «опять», «снова»</td><td class="num">≈ 50</td><td>Claude забывает решение или чинит одно и то же дважды. Лечится памятью, правилами и автоматической проверкой.</td></tr>
+</table></div>
+
+<h2>Карта возможностей Claude Code</h2>
+<div class="tw"><table>
+<tr><th>Возможность</th><th>У нас</th><th>Урок</th></tr>
+<tr><td>Память проекта (CLAUDE.md), авто-память</td><td>пользуемся: 5 проектов с CLAUDE.md, общий файл правил</td><td><a href="cc-memory.html">Память и правила</a></td></tr>
+<tr><td>Помощники (subagents)</td><td>пользуемся: 355 запусков; свой агент один</td><td><a href="cc-subagents.html">Свои помощники</a></td></tr>
+<tr><td>Картинки, голос, строка состояния</td><td>пользуемся</td><td><a href="cc-surfaces.html">Где живёт Claude Code</a></td></tr>
+<tr><td>Запуск без человека (<code>claude -p</code>)</td><td>пользуемся: боты, секретарь, еженедельный осмотр</td><td><a href="cc-headless.html">Claude без человека</a></td></tr>
+<tr><td>Хуки</td><td>мало: 3 хука в двух местах</td><td><a href="cc-hooks.html">Хуки</a></td></tr>
+<tr><td>Подключённые сервисы (MCP)</td><td>мало: один сервер (семейное дерево)</td><td><a href="cc-mcp.html">MCP</a></td></tr>
+<tr><td>Выбор модели и усилия</td><td>мало: только <code>/model</code></td><td><a href="cc-modes.html">Режимы, модель, усилие</a></td></tr>
+<tr><td>Управление контекстом</td><td>не пользовались</td><td><a href="cc-context.html">Контекст</a></td></tr>
+<tr><td>Возврат назад и продолжение сессий</td><td>не пользовались</td><td><a href="cc-rewind.html">Возврат и продолжение</a></td></tr>
+<tr><td>План-режим</td><td>не пользовались</td><td><a href="cc-modes.html">Режимы, модель, усилие</a></td></tr>
+<tr><td>Свои навыки и команды</td><td>не пользовались: ни одного своего</td><td><a href="cc-skills.html">Навыки и команды</a></td></tr>
+<tr><td>Плагины</td><td>не пользовались</td><td><a href="cc-plugins.html">Плагины</a></td></tr>
+<tr><td>Расписание и циклы</td><td>не пользовались (2 пробы)</td><td><a href="cc-schedule.html">Расписание</a></td></tr>
+<tr><td>Параллельная работа, рабочие копии</td><td>мало: 2 пробы</td><td><a href="cc-parallel.html">Параллельная работа</a></td></tr>
+<tr><td>Встроенная проверка работы</td><td>не пользовались</td><td><a href="cc-review.html">Проверка работы</a></td></tr>
+</table></div>
+
+<h2>Карта возможностей Claude Platform (API)</h2>
+<p>По API у нас работают три бота и одна кнопка на сайте: модели Haiku, Sonnet и Opus, структурированные ответы и встроенный веб-поиск.</p>
+<div class="tw"><table>
+<tr><th>Возможность</th><th>У нас</th><th>Урок</th></tr>
+<tr><td>Обычные запросы, выбор модели</td><td>пользуемся</td><td><a href="cp-request.html">Запрос изнутри</a></td></tr>
+<tr><td>Ответ по заданной форме</td><td>пользуемся</td><td><a href="cp-structured.html">Ответ по форме и инструменты</a></td></tr>
+<tr><td>Встроенный веб-поиск</td><td>пользуемся: 2 бота</td><td><a href="cp-server-tools.html">Инструменты на стороне Anthropic</a></td></tr>
+<tr><td>Кэш запросов</td><td>не пользовались — ни в одном боте</td><td><a href="cp-caching.html">Кэш запросов</a></td></tr>
+<tr><td>Пакетная обработка за полцены</td><td>не пользовались</td><td><a href="cp-batch.html">Пакеты</a></td></tr>
+<tr><td>Файлы, PDF, цитаты с адресом</td><td>не пользовались</td><td><a href="cp-files.html">Документы и цитаты</a></td></tr>
+<tr><td>Агенты на платформе</td><td>не пользовались</td><td><a href="cp-agents.html">Агенты на платформе</a></td></tr>
+<tr><td>Учёт и пределы расходов</td><td>мало: свой журнал расходов у одного бота</td><td><a href="cp-console.html">Консоль и деньги</a></td></tr>
+</table></div>
+
+<div class="box key">
+<h3>С чего начать</h3>
+<ul>
+<li>Если есть полчаса — уроки <a href="cc-context.html">про контекст</a> и <a href="cc-rewind.html">про возврат назад</a>: они сразу меняют каждый рабочий день.</li>
+<li>Если бесит «я же говорил» — <a href="cc-memory.html">память и правила</a> и <a href="cc-task.html">постановка задачи</a>.</li>
+<li>Если жмёт лимит — <a href="cc-modes.html">режимы, модель, усилие</a> и <a href="cp-vs.html">подписка против API</a>.</li>
+</ul>
+</div>
+
+<details class="ref"><summary>Как считали</summary>
+<p class="src">Скрипт <code>docs/usage_stats.py</code> в папке проекта читает журналы сессий Claude Code (файлы <code>.jsonl</code> в <code>~/.claude/projects</code>) и считает вызовы инструментов, команды, режимы и вложения. Журнал ввода (<code>history.jsonl</code>) — отдельно, с сентября. Содержание запросов в подсчёт не попадает, только счётчики.</p>
+</details>
+</main>
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

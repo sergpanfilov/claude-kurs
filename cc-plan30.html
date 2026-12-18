@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>План на 30 дней · Claude Code</title>
+<meta name="description" content="Вы соберёте из уроков короткий план: что ввести в привычку на этой неделе, что — за месяц.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-plan30" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Работа без вас · урок 16 из 16 · 10 мин</p>
+<h1>План на 30 дней</h1>
+<p class="lead">Вы соберёте из уроков короткий план: что ввести в привычку на этой неделе, что — за месяц.</p>
+<p class="hook">Пятнадцать уроков — пятнадцать возможностей. Ввести все сразу нельзя: привычка складывается по одной. Ниже порядок, в котором каждая следующая опирается на предыдущую.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Отправная точка записана на странице <a href="profile.html">«Наш профиль»</a>: 20 команд на 1 900 запросов, ноль своих навыков, ноль запусков план-режима, 89 автосжатий. Через месяц тот же подсчёт покажет, что изменилось.</p>
+</div>
+
+<h2>Неделя 1. Сессия</h2>
+<p>Ничего не устанавливается, меняются только движения рук.</p>
+<ul>
+<li>Сменили тему — <code>/clear</code>. Перед этим — запись состояния в файл. (<a href="cc-context.html">Контекст</a>)</li>
+<li>Захотелось написать «верни» — сначала <kbd>Esc</kbd> <kbd>Esc</kbd>. (<a href="cc-rewind.html">Возврат</a>)</li>
+<li>Задача на несколько файлов — сначала план-режим. (<a href="cc-modes.html">Режимы</a>)</li>
+<li>Простая задача — модель полегче.</li>
+</ul>
+<p><b>Признак успеха:</b> автосжатий за неделю меньше пяти; хотя бы три прочитанных плана.</p>
+
+<h2>Неделя 2. Правила</h2>
+<ul>
+<li>Разбор файлов правил: что остаётся, что уходит в навыки, что в журнал. (<a href="cc-memory.html">Память</a>)</li>
+<li>Два навыка: «новый проект» и «проверка». (<a href="cc-skills.html">Навыки</a>)</li>
+<li>В каждой задаче крупнее мелкой правки — способ проверки. (<a href="cc-task.html">Постановка</a>)</li>
+</ul>
+<p><b>Признак успеха:</b> общий файл правил стал короче минимум на треть; в проектах, где бывает «опять», появились проверочные списки.</p>
+
+<h2>Неделя 3. Гарантии</h2>
+<ul>
+<li>Два хука: запрет коммита «всё подряд» и напоминание о несохранённом. (<a href="cc-hooks.html">Хуки</a>)</li>
+<li>Помощник-критик и привычка звать его перед «готово». (<a href="cc-subagents.html">Помощники</a>)</li>
+<li><code>/code-review</code> перед коммитом в проектах со службами. (<a href="cc-review.html">Проверка</a>)</li>
+</ul>
+<p><b>Признак успеха:</b> ночной сторож несохранённого молчит; критик хотя бы раз поймал то, что иначе нашли бы вы.</p>
+
+<h2>Неделя 4. Наружу</h2>
+<ul>
+<li>Одно подключение сервиса — «умный дом», только чтение. (<a href="cc-mcp.html">MCP</a>)</li>
+<li><code>/loop</code> вместо «сообщай о динамике». (<a href="cc-schedule.html">Расписание</a>)</li>
+<li>Карточка по форме в ответах ботов. (<a href="cc-headless.html">Без человека</a>)</li>
+<li>Повторный подсчёт и <code>/insights</code>.</li>
+</ul>
+
+<h2>Чего в плане нет — намеренно</h2>
+<p>Оркестры из десятков помощников, команды агентов, облачные сессии, свои плагины. Это не первая необходимость: они либо дороги по лимиту, либо понадобятся, когда появится что упаковывать и кому передавать.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Поставьте себе напоминание на месяц вперёд и в этот день отправьте запрос:</p>
+<pre class="copy">Запусти подсчёт docs/usage_stats.py из проекта claude-kurs только по сессиям за последние 30 дней и сравни с цифрами страницы «Наш профиль» от 18.12.2026: команды со слэшем, режимы, автосжатия, длина сессий, свои навыки, помощники и хуки. Таблица «было / стало» и три наблюдения: что прижилось, что нет, что попробовать дальше.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Сначала привычки сессии — они бесплатны и действуют сразу.</li>
+<li>Потом правила, потом гарантии, потом внешние подключения.</li>
+<li>Измерить через месяц тем же счётом.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-101">Academy: Claude Code 101</a> — 12 уроков, полтора часа: то же самое от первоисточника, по-английски.</li>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action">Academy: Claude Code in action</a> — 9 уроков, час: для тех, кто хочет длинных самостоятельных запусков.</li>
+<li><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Academy: порядок разработки с AI</a> — как это организуют команды: замысел, проект, сборка, проверка, выпуск.</li>
+<li><a href="https://academy.claude.com/courses/ai-fluency-for-builders">Academy: AI-грамотность для тех, кто строит</a> — без кода, про распределение работы между человеком и AI.</li>
+<li><a href="https://code.claude.com/docs/en/changelog">Журнал изменений Claude Code</a> — что появилось после 18.12.2026.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-schedule.html">← Расписание и циклы</a><a class="next" href="index.html">К списку курсов →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

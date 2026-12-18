@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Режимы, модель и усилие · Claude Code</title>
+<meta name="description" content="Вы поймёте, когда включать план-режим, какую модель и какое усилие ставить, чтобы лимита хватало на неделю.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-modes" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Сессия под контролем · урок 3 из 16 · 15 мин</p>
+<h1>Режимы, модель и усилие</h1>
+<p class="lead">Вы поймёте, когда включать план-режим, какую модель и какое усилие ставить, чтобы лимита хватало на неделю.</p>
+<p class="hook">Три ручки определяют, сколько лимита уйдёт на задачу и насколько результат совпадёт с ожиданием: режим, модель и усилие. Мы крутим только одну.</p>
+
+<h2>Ручка первая: режим</h2>
+<p><b>Режим разрешений</b> решает, что Claude делает сам, а о чём спрашивает. Переключается клавишами <kbd>Shift</kbd>+<kbd>Tab</kbd>.</p>
+<div class="tw"><table>
+<tr><th>Режим</th><th>Как ведёт себя</th></tr>
+<tr><td>Ручной (Manual)</td><td>Спрашивает перед правками и командами.</td></tr>
+<tr><td>Принимать правки</td><td>Файлы правит сам, о командах спрашивает.</td></tr>
+<tr><td><b>План</b></td><td>Только читает и думает. Ничего не меняет, пока вы не одобрите план.</td></tr>
+<tr><td>Авто</td><td>Делает сам; отдельная модель-сторож проверяет каждое действие и останавливает опасное.</td></tr>
+</table></div>
+<p><b>План-режим</b> — главное из неиспользованного. Claude изучает проект, пишет план, вы читаете его и правите словами до того, как тронут первый файл. Исправить строчку плана стоит секунды; исправить готовый корпус, сайт или схему — часы и лимит. Включать его стоит, когда задача затрагивает несколько файлов или служб, когда вы не уверены, что вас поняли, и всегда — перед необратимым.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p><b>99 %</b> времени — режим «Авто». План-режим не включался ни разу. Команда <code>/model</code> — единственная, которой мы пользуемся (17 раз). Усилие в настройках стоит на среднем и не менялось.</p>
+</div>
+
+<h2>Ручка вторая: модель</h2>
+<p>Команда <code>/model</code>. Цены API дают представление о «весе» моделей в лимите (за миллион токенов на входе и на выходе; токен — кусочек слова):</p>
+<div class="tw"><table>
+<tr><th>Модель</th><th class="num">Цена, $</th><th>Для чего</th></tr>
+<tr><td>Fable 5.2</td><td class="num">8 / 40</td><td>Самое трудное: архитектура, запутанная неисправность, большое исследование.</td></tr>
+<tr><td>Opus 5.5</td><td class="num">4 / 20</td><td>Основная рабочая: сложные задачи на несколько часов.</td></tr>
+<tr><td>Sonnet 5.5</td><td class="num">2 / 10</td><td>Обычная работа: правки, тексты, сайты, разбор журналов.</td></tr>
+<tr><td>Haiku 5.5</td><td class="num">0,10 / 0,50</td><td>Поиск по файлам, простые переделки, массовая однотипная работа.</td></tr>
+</table></div>
+<p>Разница между крайними — в восемьдесят раз. Вариант <code>opusplan</code> совмещает: сильная модель составляет план, более лёгкая исполняет.</p>
+
+<h2>Ручка третья: усилие</h2>
+<p>Команда <code>/effort</code> задаёт, сколько модель размышляет перед ответом: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code> или <code>auto</code>. Больше усилия — глубже разбор и больше расход. Для «переименуй и перезапусти» хватит <code>low</code>; для «почему зависает сервер» стоит поднять до <code>high</code>.</p>
+<p>Остаток лимита показывает <code>/usage</code>.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Перед следующей задачей «на несколько файлов» нажмите <kbd>Shift</kbd>+<kbd>Tab</kbd> до надписи о плане и поставьте задачу как обычно.</li>
+<li>Прочитайте план. Поправьте словами хотя бы один пункт. Только потом одобрите.</li>
+<li>Для простой задачи переключитесь на <code>/model sonnet</code> и сравните результат с привычным.</li>
+</ol>
+<pre class="copy">Составь план. В плане отдельно перечисли: что изменится необратимо, какие чужие службы затронуты, как ты проверишь результат и что мне нужно будет сделать руками.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>План-режим — дешёвый способ поймать «не то» до начала работы.</li>
+<li>Самая сильная модель на всё — самый быстрый способ упереться в лимит.</li>
+<li>Усилие — отдельная ручка: её можно снижать на простом и поднимать на трудном.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/permission-modes">Academy: «Режимы разрешений»</a> — 5 минут.</li>
+<li><a href="https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code">Academy: «Как выбрать уровень усилия»</a>.</li>
+<li><a href="https://code.claude.com/docs/en/permission-modes">Документация: режимы разрешений</a> — в том числе как устроен сторож режима «Авто».</li>
+<li><a href="https://code.claude.com/docs/en/model-config">Документация: модель и усилие</a>.</li>
+<li><a href="https://code.claude.com/docs/en/permissions">Документация: правила разрешений</a> — как раз и навсегда разрешить или запретить конкретные команды (<code>/permissions</code>).</li>
+<li>Есть ещё быстрый режим <code>/fast</code>: тот же ответ быстрее, но дороже.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-rewind.html">← Возврат назад и продолжение сессий</a><a class="next" href="cc-task.html">Дальше: Постановка задачи: дайте способ проверить →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

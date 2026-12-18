@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проверка работы · Claude Code</title>
+<meta name="description" content="Вы начнёте заказывать независимую проверку сделанного одной командой — до того, как ошибку найдёте вы сами.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-review" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Больше рук и больше глаз · урок 10 из 16 · 10 мин</p>
+<h1>Проверка работы</h1>
+<p class="lead">Вы начнёте заказывать независимую проверку сделанного одной командой — до того, как ошибку найдёте вы сами.</p>
+<p class="hook">Четвёртого декабря обработка звука съела тринадцать гигабайт памяти, и сервер завис до утра. Ошибка была видна в самой постановке: тяжёлая задача без предела памяти. Её нашёл бы любой, кто посмотрел бы на работу свежим взглядом. Никто не смотрел.</p>
+
+<h2>Кто сделал — тот не проверяет</h2>
+<p>Claude, который час строил решение, видит в нём свою логику, а не дыры. Свежая сессия или помощник без этой истории видят то, что есть. Курс Anthropic сводит это к формуле: <b>чем меньше вы смотрели за работой, тем больше проверяете результат</b>.</p>
+
+<h2>Четыре готовые команды</h2>
+<div class="tw"><table>
+<tr><th>Команда</th><th>Что делает</th></tr>
+<tr><td><code>/diff</code></td><td>Показывает, что изменилось в файлах. Начинать с этого, а не с рассказа Claude о сделанном.</td></tr>
+<tr><td><code>/code-review</code></td><td>Независимая проверка изменений на ошибки. Уровень задаётся словом: <code>low</code>, <code>medium</code>, <code>high</code>. С добавкой <code>--fix</code> найденное сразу исправляется.</td></tr>
+<tr><td><code>/security-review</code></td><td>Проверка на дыры в безопасности: открытые порты, секреты в файлах, доверие к чужому вводу.</td></tr>
+<tr><td><code>/simplify</code></td><td>Ищет, что можно упростить, не меняя поведения.</td></tr>
+</table></div>
+<p>Есть и облачная проверка — <code>/code-review ultra</code>: много проверяющих сразу, результат через несколько минут. Она платная (по документации обычно 5–25 долларов за запуск, первые три — пробные), поэтому её запускаете только вы сами.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Ни одна из этих команд не запускалась. «Опять» и «снова» в запросах — около <b>30 раз</b>. Проверка у нас — это вы: открываете сайт, смотрите фильм, собираете корпус и находите.</p>
+</div>
+
+<h2>Что смотреть самому, не читая код</h2>
+<p>Вы не читаете код, но можете задать четыре вопроса, которые курс называет главными признаками беды:</p>
+<ul>
+<li>Изменилось ли что-то, о чём я не просил?</li>
+<li>Не ослаблена ли проверка, чтобы она «прошла»?</li>
+<li>Появились ли новые программы, пакеты, службы, порты?</li>
+<li>Есть ли вписанные намертво значения — адреса, пути, пределы?</li>
+</ul>
+<p>К каждому ответу просите доказательство: строку, вывод команды, снимок. Замечания проверяющего тоже не принимаются на веру — их сортируют: исправить сейчас, спросить «почему так», оставить.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>В конце следующей работы, до коммита, введите <code>/code-review</code>.</li>
+<li>Для службы, которая слушает порт или принимает сообщения, — ещё и <code>/security-review</code>.</li>
+<li>Затем отправьте запрос ниже.</li>
+</ol>
+<pre class="copy">Ответь по сделанной работе на четыре вопроса, к каждому — доказательство: 1) что изменено сверх моей просьбы; 2) ослаблены ли какие-то проверки; 3) какие новые пакеты, службы, таймеры, порты появились; 4) какие значения вписаны намертво. Отдельно: есть ли у новой фоновой задачи предел памяти и на каком самом большом файле она проверена.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Проверяет не тот, кто делал: команда проверки запускает свежий взгляд.</li>
+<li>Сначала изменения, потом рассказ о них.</li>
+<li>Постоянную проверку можно сделать обязательной — навыком и хуком из прошлых уроков.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-101/code-review">Academy: «Проверка кода»</a> и <a href="https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs">«Доверяй, но проверяй работу без присмотра»</a>.</li>
+<li><a href="https://code.claude.com/docs/en/ultrareview">Документация: облачная проверка</a> — цены и условия.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-parallel.html">← Параллельная работа</a><a class="next" href="cc-mcp.html">Дальше: MCP: подключённые сервисы →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

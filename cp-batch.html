@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пакеты: полцены за несрочное · Claude Platform</title>
+<meta name="description" content="Вы узнаете, какие наши ночные задачи можно делать вдвое дешевле.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-batch" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Дешевле · урок 5 из 10 · 8 мин</p>
+<h1>Пакеты: полцены за несрочное</h1>
+<p class="lead">Вы узнаете, какие наши ночные задачи можно делать вдвое дешевле.</p>
+<p class="hook">Бот собирает новости в половине седьмого, а показывает их в восемь. Полтора часа ответ просто лежит. За срочность, которая не нужна, можно не платить.</p>
+
+<h2>Что такое пакет</h2>
+<p><b>Пакет</b> (batch) — пачка запросов, которую отправляют разом с пометкой «не срочно». Anthropic выполняет её, когда есть свободные мощности: обещано в пределах суток, на деле обычно меньше часа. За это — <b>скидка 50 %</b> на всё: и на вход, и на выход.</p>
+<div class="tw"><table>
+<tr><th>Свойство</th><th>Значение</th></tr>
+<tr><td>Скидка</td><td>половина цены</td></tr>
+<tr><td>Срок</td><td>до 24 часов, обычно меньше часа</td></tr>
+<tr><td>Размер</td><td>до 100 000 запросов в пачке</td></tr>
+<tr><td>Результаты</td><td>хранятся 29 дней, забираются, когда готовы</td></tr>
+</table></div>
+<p>Скидка складывается с кэшем из <a href="cp-caching.html">прошлого урока</a>.</p>
+<p>Плата за это — устройство программы. Вместо «спросил — получил» появляются два шага: «отправил пачку» и «позже зашёл за ответами». И нужно решить, что делать, если к нужному часу ответы не пришли.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Пакетами не пользуемся. Все запросы идут как срочные, включая те, результат которых нужен через полтора часа или к субботе.</p>
+</div>
+
+<h2>Честный расчёт</h2>
+<div class="tw"><table>
+<tr><th>Задача</th><th>Расход сейчас</th><th>Экономия от пакета</th><th>Стоит ли</th></tr>
+<tr><td>Утренний отбор новостей</td><td>≈ 0,15 $ в месяц</td><td>≈ 0,07 $</td><td>нет: усложнение дороже</td></tr>
+<tr><td>Вечерний блиц</td><td>≈ 1 $ в месяц</td><td>≈ 0,5 $</td><td>нет</td></tr>
+<tr><td>Субботняя газета</td><td>≈ 4 $ в месяц</td><td>—</td><td>это один длинный разговор с поиском, а не пачка</td></tr>
+</table></div>
+<p>Для нынешних ботов пакеты не нужны. Они становятся главным инструментом, когда появляется <b>разовая массовая работа</b>:</p>
+<ul>
+<li>подписать и разметить несколько сотен старых семейных фотографий;</li>
+<li>пересмотреть все карточки находок за год по новой схеме;</li>
+<li>разобрать архив писем или счетов за несколько лет;</li>
+<li>прогнать проверочный набор из <a href="cp-models.html">урока про модели</a> на всех моделях разом.</li>
+</ul>
+<p>Пример: пять тысяч документов по три тысячи токенов с коротким ответом, средней моделью, — около 35 $ обычным способом и около 17 $ пакетом. Здесь разница уже настоящая, а ждать час никто не против.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Ничего делать не нужно — нужно запомнить вопрос. В следующий раз, когда прозвучит «обработай все…», добавьте к постановке:</p>
+<pre class="copy">Это массовая несрочная работа. Сначала посчитай: сколько запросов, сколько токенов на вход и выход, цена обычным способом и пакетом (batch) с кэшем общей инструкции. Покажи таблицу и предложи модель по правилу «самая дешёвая, прошедшая проверку на 20 примерах». Запускай только после моего «да».</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Пакет — полцены за согласие подождать до суток.</li>
+<li>Для мелких ежедневных задач усложнение не окупается.</li>
+<li>Слово «все» в постановке — сигнал посчитать пакет.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Документация: пакетная обработка</a>.</li>
+<li><a href="https://academy.claude.com/courses/introduction-to-evals/evals-in-production">Academy: «Проверочные наборы в работе»</a> — как полный набор прогоняют пакетом.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-caching.html">← Кэш запросов</a><a class="next" href="cp-structured.html">Дальше: Ответ по форме и инструменты →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

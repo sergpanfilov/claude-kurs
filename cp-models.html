@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Модель и размышление · Claude Platform</title>
+<meta name="description" content="Вы научитесь подбирать модель и глубину размышления под задачу, а не ставить самое сильное на всё.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-models" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Деньги и устройство · урок 3 из 10 · 10 мин</p>
+<h1>Модель и размышление</h1>
+<p class="lead">Вы научитесь подбирать модель и глубину размышления под задачу, а не ставить самое сильное на всё.</p>
+<p class="hook">Самая сильная модель разберёт находку «купить винты М3» не лучше самой лёгкой. Но возьмёт за это в восемьдесят раз больше.</p>
+
+<h2>Линейка на декабрь 2026</h2>
+<div class="tw"><table>
+<tr><th>Модель</th><th class="num">Вход / выход, $ за млн токенов</th><th>Характер</th></tr>
+<tr><td>Fable 5.2</td><td class="num">8 / 40</td><td>Самые трудные и долгие задачи.</td></tr>
+<tr><td>Opus 5.5</td><td class="num">4 / 20</td><td>Сложные рассуждения, большие тексты.</td></tr>
+<tr><td>Sonnet 5.5</td><td class="num">2 / 10</td><td>Рабочая середина: тексты, разбор с поиском.</td></tr>
+<tr><td>Haiku 5.5</td><td class="num">0,10 / 0,50</td><td>Быстро и почти даром: разложить, выбрать, заполнить карточку.</td></tr>
+</table></div>
+<p>У всех четырёх стол на миллион токенов. У Haiku цена выше (0,50 / 2,50), если запрос длиннее ста тысяч токенов.</p>
+
+<h2>Как подбирать — способ из курса Anthropic</h2>
+<ol>
+<li><b>Назначьте планку.</b> Что считать годным ответом? Например: «из двадцати находок проект определён верно в девятнадцати».</li>
+<li><b>Соберите двадцать настоящих примеров</b> с правильными ответами.</li>
+<li><b>Прогоните все модели</b> на одних и тех же примерах.</li>
+<li><b>Возьмите самую дешёвую, прошедшую планку.</b></li>
+<li><b>Не прошла — сначала чините инструкцию.</b> В показательном примере курса самая дешёвая модель после правки инструкции поднялась с 84 до 100 %.</li>
+</ol>
+<p>Такой набор примеров называют <b>проверочным набором</b> (eval). Он же защищает от «опять»: любую правку инструкции прогоняют по нему до выпуска.</p>
+
+<h2>Вторая ручка: усилие</h2>
+<p>У новых моделей размышление включено всегда, а его глубину задаёт настройка <b>усилия</b>: от низкого до максимального. Размышление оплачивается как написанный текст — то есть по дорогой цене. Для «заполни карточку» низкое усилие даёт тот же результат быстрее и дешевле.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Модели выбраны разумно: лёгкая — для разбора (5 мест), средняя — для газеты и блица (3), сильная — для одной кнопки. Усилие везде стоит «среднее» и не подбиралось. Проверочных наборов нет ни у одного бота: правки инструкций проверяются на вас. Названия моделей вписаны прямо в программы в девяти местах.</p>
+</div>
+
+<h2>Модели уходят</h2>
+<p>У каждой модели есть срок: Anthropic заранее объявляет дату, после которой старая модель перестаёт отвечать. Бот, в который название вписано намертво, в этот день молча сломается. Вместе с моделью могут меняться и правила: например, прежний способ задавать «бюджет размышления» на новых моделях возвращает ошибку.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">1) Найди все места на сервере, где название модели Claude вписано в программу, и сверь каждое со страницей снятия моделей с поддержки в документации: есть ли объявленные даты? 2) Для бота находок предложи проверочный набор: 20 настоящих находок из архива, для каждой — какой проект и трек считаем правильным. Покажи мне список на утверждение, ничего не запускай.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Модель подбирают по проверочному набору: самая дешёвая из прошедших планку.</li>
+<li>Не прошла — сначала правят инструкцию, потом берут модель сильнее.</li>
+<li>Модели снимают с поддержки: вписанное намертво название — отложенная поломка.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/introduction-to-evals">Academy: «Введение в проверочные наборы»</a> — 4 урока, час. Самый полезный курс для владельца ботов.</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Документация: модели</a> и <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">сроки снятия с поддержки</a>.</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/effort">Документация: усилие</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-request.html">← Запрос изнутри</a><a class="next" href="cp-caching.html">Дальше: Кэш запросов →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

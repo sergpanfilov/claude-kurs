@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инструменты на стороне Anthropic · Claude Platform</title>
+<meta name="description" content="Вы узнаете, что модель умеет сама — искать, читать страницы, считать, помнить — без единой строчки нашего кода.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-server-tools" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Умнее · урок 7 из 10 · 12 мин</p>
+<h1>Инструменты на стороне Anthropic</h1>
+<p class="lead">Вы узнаете, что модель умеет сама — искать, читать страницы, считать, помнить — без единой строчки нашего кода.</p>
+<p class="hook">Чтобы бот прочитал статью по ссылке, мы поставили библиотеку для выкачивания текста и отдельную — для субтитров. А поиск в интернете включили одной строкой. Почему такая разница?</p>
+
+<h2>Инструменты, которые выполняет сама Anthropic</h2>
+<p>В прошлом уроке инструмент выполняла наша программа. Но есть готовые инструменты, которые работают <b>на стороне Anthropic</b>: программа лишь разрешает их в запросе, а модель пользуется ими сама, в пределах одного обращения.</p>
+<div class="tw"><table>
+<tr><th>Инструмент</th><th>Что делает</th><th>Цена сверх токенов</th></tr>
+<tr><td>Веб-поиск</td><td>Ищет в интернете и возвращает найденное со ссылками.</td><td>10 $ за тысячу поисков</td></tr>
+<tr><td>Чтение страницы</td><td>Открывает адрес и читает текст страницы или PDF.</td><td>нет</td></tr>
+<tr><td>Выполнение программ</td><td>Пишет и запускает программу в закрытой «песочнице»: посчитать, построить график, разобрать таблицу.</td><td>нет при работе вместе с новыми версиями поиска и чтения; иначе большой бесплатный запас часов</td></tr>
+<tr><td>Память</td><td>Папка заметок, которую модель ведёт между разговорами.</td><td>см. документацию</td></tr>
+<tr><td>Управление экраном и браузером</td><td>Смотрит на экран и нажимает — для программ, у которых нет другого входа.</td><td>см. документацию</td></tr>
+</table></div>
+<p>Поиску и чтению можно задать список разрешённых и запрещённых сайтов и потолок числа обращений на один запрос.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Веб-поиск включён в двух местах: до трёх поисков на находку и до десяти на газету. Версии разные: в разборе находок — первая, в газете — новая. Чтение страниц и выполнение программ не используем: тексты статей бот выкачивает сам.</p>
+</div>
+
+<h2>Своё или готовое</h2>
+<div class="tw"><table>
+<tr><th></th><th>Своя выкачка страниц</th><th>Чтение страниц у Anthropic</th></tr>
+<tr><td>Цена</td><td>бесплатно</td><td>только токены прочитанного</td></tr>
+<tr><td>Поддержка</td><td>наши библиотеки, наши поломки</td><td>чинит Anthropic</td></tr>
+<tr><td>Что не открывается</td><td>часть сайтов отказывает серверу</td><td>может открыться — другой адрес отправителя</td></tr>
+<tr><td>Решает, читать ли</td><td>программа — всегда читает</td><td>модель — читает, если нужно</td></tr>
+</table></div>
+<p>Вывод: работающее не трогаем. Но новую задачу «прочитай страницу и скажи…» теперь не обязательно начинать с библиотеки. А новая версия поиска умеет сама отсеивать лишнее из найденного до того, как оно попадёт на стол и в счёт, — её стоит попробовать в разборе находок, где вход дороже всего.</p>
+
+<h2>Про поиск и деньги</h2>
+<p>Сам поиск — цент. Дорого то, что он приносит: найденные страницы становятся входом. Пробная субботняя газета с десятью поисками стоила 1,82 $ — не из-за десяти центов за поиски, а из-за прочитанного. Поэтому потолок числа поисков — главный регулятор расхода.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">По журналу расходов сравни запросы с поиском и без: сколько токенов входа в среднем добавляет один поиск и сколько это стоит. Затем проверь по документации, чем новая версия веб-поиска отличается от той, что стоит в разборе находок, и оцени, сколько мы сэкономили бы на входе. Таблица и рекомендация; ничего не меняй.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Поиск, чтение страниц, выполнение программ и память у модели есть готовые — включаются настройкой запроса.</li>
+<li>Поиск дорог не сам, а прочитанным; регулируется потолком обращений.</li>
+<li>Готовое выбирают, когда не хочется содержать своё.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-platform-101/built-in-tools">Academy: «Встроенные инструменты»</a> — 6 минут.</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools">Документация: инструменты на стороне Anthropic</a> — версии и цены.</li>
+<li><a href="https://academy.claude.com/courses/claude-platform-101/context-management">Academy: «Управление контекстом»</a> — там же про инструмент памяти.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-structured.html">← Ответ по форме и инструменты</a><a class="next" href="cp-files.html">Дальше: Документы и цитаты →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

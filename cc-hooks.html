@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хуки: то, что выполняется всегда · Claude Code</title>
+<meta name="description" content="Вы поймёте разницу между «попросить» и «гарантировать» и выберете, какие наши правила пора перевести во второе.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-hooks" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Чтобы не повторять дважды · урок 7 из 16 · 12 мин</p>
+<h1>Хуки: то, что выполняется всегда</h1>
+<p class="lead">Вы поймёте разницу между «попросить» и «гарантировать» и выберете, какие наши правила пора перевести во второе.</p>
+<p class="hook">В общем файле правил написано: «коммитить, перечисляя пути, не всё подряд». Это просьба. Claude выполняет её почти всегда. «Почти» — это и есть разница между правилом и хуком.</p>
+
+<h2>Что такое хук</h2>
+<p><b>Хук</b> (hook, «крючок») — команда, которую Claude Code запускает сам в определённый момент: перед действием, после действия, в начале сессии, в конце ответа. Её выполняет не модель, а программа. Поэтому хук срабатывает <b>всегда</b> — модель не может его забыть или решить, что сейчас особый случай.</p>
+<div class="tw"><table>
+<tr><th>Момент</th><th>Название</th><th>Для чего годится</th></tr>
+<tr><td>Перед действием</td><td><code>PreToolUse</code></td><td>Запретить: хук может остановить действие и объяснить Claude почему.</td></tr>
+<tr><td>После действия</td><td><code>PostToolUse</code></td><td>Проверить только что изменённый файл.</td></tr>
+<tr><td>Claude закончил ответ</td><td><code>Stop</code></td><td>Не дать закончить, пока не пройдена проверка; озвучить ответ.</td></tr>
+<tr><td>Начало сессии</td><td><code>SessionStart</code></td><td>Положить на стол свежую сводку; вернуть важное после сжатия.</td></tr>
+<tr><td>Claude ждёт вас</td><td><code>Notification</code></td><td>Сообщить в Telegram, что нужен ответ.</td></tr>
+</table></div>
+<p>Всего моментов около тридцати. Хуки записываются в файл настроек; посмотреть действующие — команда <code>/hooks</code>.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Хуков <b>три</b>: озвучка ответов на телевизоре (<code>Stop</code>) и два в мастерской — сводка в начале сессии и подсказка по теме запроса. Все три <em>добавляют удобство</em>. Ни один не <em>охраняет правило</em>. При этом в общем файле десять правил, и минимум три из них — жёсткие запреты.</p>
+</div>
+
+<h2>Какие наши правила просятся в хуки</h2>
+<div class="tw"><table>
+<tr><th>Правило словами</th><th>Хук</th></tr>
+<tr><td>Не коммитить всё подряд</td><td>Перед командой: если это <code>git add -A</code> или <code>commit -a</code> — остановить и напомнить про перечисление путей.</td></tr>
+<tr><td>Системные пакеты — только с согласия</td><td>Перед командой: установка пакета в обход запроса — остановить.</td></tr>
+<tr><td>Работа сохраняется в git каждый раз</td><td>В конце ответа: остались несохранённые правки — не давать закончить без коммита или объяснения.</td></tr>
+<tr><td>«Сообщай, что работаешь, а не завис»</td><td>Когда Claude ждёт ответа — сообщение в служебный бот.</td></tr>
+</table></div>
+<p>Третья строка заменяет ночного сторожа, который сейчас находит несохранённое через два дня.</p>
+
+<div class="box warn">
+<h3>Осторожно</h3>
+<p>Хук выполняется с вашими правами и без спроса. Поэтому: читать, что именно он запускает; проверять сразу после установки — сломанный хук обычно молча пропускает действие, а не блокирует его; не ставить чужие хуки, не прочитав.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">Сделай хук PreToolUse в ~/.claude/settings.json: если команда терминала содержит «git add -A», «git add .» или «git commit -a» — остановить её и вернуть объяснение: «на сервере работают параллельные сессии, перечисли свои файлы поимённо». Объясни мне простыми словами, что добавишь в настройки, и после установки проверь на безопасном примере, что хук действительно блокирует.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>CLAUDE.md просит, хук гарантирует.</li>
+<li>В хуки — то, что нельзя нарушить ни разу; остальное остаётся словами.</li>
+<li>Режим «Авто» следит за опасным, но не за правильным: проверку результата ему добавляет хук в конце ответа.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/hooks">Academy: «Хуки»</a> — 7 минут, с разбором хука, который прячет секреты.</li>
+<li><a href="https://code.claude.com/docs/en/hooks-guide">Документация: руководство по хукам</a> и <a href="https://code.claude.com/docs/en/hooks">полный список моментов</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-skills.html">← Навыки и свои команды</a><a class="next" href="cc-subagents.html">Дальше: Свои помощники →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Где живёт Claude Code · Claude Code</title>
+<meta name="description" content="Вы увидите все места, откуда можно работать — терминал, редактор, телефон, браузер, — и выберете подходящее под задачу.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-surfaces" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Связь с внешним миром · урок 13 из 16 · 10 мин</p>
+<h1>Где живёт Claude Code</h1>
+<p class="lead">Вы увидите все места, откуда можно работать — терминал, редактор, телефон, браузер, — и выберете подходящее под задачу.</p>
+<p class="hook">«Кнопка „Дальше“ вылезает за экран, и непонятно, что делать». Вы увидели это глазами. Claude, который делал страницу, её не видел вообще — он писал текст разметки. Ему можно дать глаза.</p>
+
+<h2>Одна программа, много дверей</h2>
+<div class="tw"><table>
+<tr><th>Где</th><th>Чем отличается</th><th>У нас</th></tr>
+<tr><td>Терминал</td><td>Новое появляется здесь первым; все команды.</td><td>на телевизоре</td></tr>
+<tr><td>Редактор VS Code</td><td>Окно разговора рядом с файлами.</td><td>основное место</td></tr>
+<tr><td>Настольное приложение</td><td>Удобно следить за несколькими фоновыми работами.</td><td>нет</td></tr>
+<tr><td>Облачная сессия (claude.ai/code)</td><td>Работает на машинах Anthropic, а не на нашем сервере; видит только проекты с GitHub.</td><td>нет</td></tr>
+<tr><td>Телефон</td><td>Вкладка Code в приложении Claude.</td><td>нет</td></tr>
+<tr><td>Удалённое управление</td><td>Сессия идёт на нашем сервере, а разговор — с телефона или из браузера.</td><td>пробовали в мастерской</td></tr>
+<tr><td>Браузер Chrome</td><td>Claude сам открывает страницу, нажимает и смотрит на результат.</td><td>нет</td></tr>
+</table></div>
+
+<h2>Облако или удалённое управление</h2>
+<p>Обе двери позволяют работать с телефона, но устроены противоположно. <b>Облачная сессия</b> не зависит от нашего сервера — и поэтому не видит его файлов, служб и дисков: только то, что лежит на GitHub. <b>Удалённое управление</b> (<code>claude remote-control</code>) — наоборот: всё происходит на сервере, телефон лишь окно.</p>
+<p>Для нас почти вся работа связана с самим сервером, поэтому наш путь — удалённое управление. Облако годится для того, что живёт целиком на GitHub: сайты курсов.</p>
+<p>Ограничение нашей установки: удалённое управление требует обычного входа в аккаунт. В сессиях, которые входят по годовому ключу, оно не работает.</p>
+
+<h2>Глаза для Claude</h2>
+<p>Связка с Chrome (<code>/chrome</code>) даёт Claude настоящий браузер: открыть сайт, пройти анкету, увидеть, что кнопка уехала. Это тот самый «способ проверить» из урока <a href="cc-task.html">про постановку</a>. Нужен Chrome с расширением Claude на машине, где идёт сессия, и обычный вход в аккаунт. На сервере без экрана мы вместо этого делаем снимки страниц невидимым браузером — способ рабочий, его просто нужно требовать в каждой задаче про интерфейс.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Сильная сторона: голосовой ввод с пульта, своя строка состояния, <b>196</b> картинок в запросах. Не тронуто: облачные сессии, связка с браузером, команды-отчёты о собственной работе.</p>
+</div>
+
+<h2>Четыре команды про саму программу</h2>
+<ul>
+<li><code>/usage</code> — сколько лимита осталось.</li>
+<li><code>/insights</code> — отчёт о том, как вы работаете с Claude Code: готовая страница с наблюдениями. Родственник нашей страницы <a href="profile.html">«Наш профиль»</a>, только от самой программы.</li>
+<li><code>/doctor</code> — проверка установки.</li>
+<li><code>/export</code> — сохранить разговор в файл.</li>
+</ul>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Введите <code>/insights</code> и сравните отчёт со страницей «Наш профиль».</li>
+<li>В следующей задаче про сайт добавьте к постановке запрос ниже.</li>
+</ol>
+<pre class="copy">Перед тем как показать мне результат, открой страницу невидимым браузером при ширине 380 и 1280, сделай снимки каждого экрана, посмотри на них сам и исправь то, что вылезает за экран, перекрывается или требует прокрутки, чтобы найти главную кнопку. Покажи мне итоговые снимки.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Работа с сервером с телефона — удалённое управление; работа без сервера — облачная сессия.</li>
+<li>Интерфейс принимается по снимкам, а не по словам «готово».</li>
+<li><code>/insights</code> раз в месяц показывает, как меняются ваши привычки.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/tutorials/cloud-session-or-remote-control">Academy: «Облачная сессия или удалённое управление»</a>.</li>
+<li><a href="https://code.claude.com/docs/en/remote-control">Документация: удалённое управление</a>, <a href="https://code.claude.com/docs/en/claude-code-on-the-web">облачные сессии</a>, <a href="https://code.claude.com/docs/en/chrome">связка с Chrome</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-plugins.html">← Плагины: готовые наборы</a><a class="next" href="cc-headless.html">Дальше: Claude без человека →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

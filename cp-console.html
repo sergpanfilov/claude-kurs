@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Консоль и деньги · Claude Platform</title>
+<meta name="description" content="Вы найдёте, где смотреть расходы по ключам, ставить пределы и проверять запросы до того, как они попадут в бота.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-console" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Самостоятельнее · урок 10 из 10 · 10 мин</p>
+<h1>Консоль и деньги</h1>
+<p class="lead">Вы найдёте, где смотреть расходы по ключам, ставить пределы и проверять запросы до того, как они попадут в бота.</p>
+<p class="hook">Пробная субботняя газета стоила 1,82 $. Мы узнали об этом, потому что бот сам ведёт журнал расходов. А сколько потратила кнопка «Развить» на сайте планшета? Этого журнал не знает.</p>
+
+<h2>Консоль</h2>
+<p><b>Консоль</b> — сайт platform.claude.com, кабинет платной стороны Claude. Там четыре вещи, которые нужны владельцу ботов.</p>
+<div class="tw"><table>
+<tr><th>Что</th><th>Зачем</th></tr>
+<tr><td><b>Ключи</b></td><td>Пароль, по которому программа обращается к моделям. У каждого ключа своё имя.</td></tr>
+<tr><td><b>Рабочие пространства</b></td><td>Отделы внутри кабинета: у каждого свои ключи, свой учёт и свой потолок расхода.</td></tr>
+<tr><td><b>Расход</b></td><td>Сколько потрачено — по дням, моделям, ключам и пространствам.</td></tr>
+<tr><td><b>Пределы</b></td><td>Потолок расхода в месяц и пределы скорости (сколько запросов и токенов в минуту).</td></tr>
+</table></div>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Свой журнал расходов ведёт один бот; в нём же записан месячный потолок (100 $ при фактических четырёх). У бота мастерской — свой потолок в программе. Кнопка «Развить» работает на <b>копии ключа</b> бота находок: в консоли их расходы сливаются в одну строку. Потолки стоят в наших программах, а не в консоли.</p>
+</div>
+
+<h2>Два слоя защиты</h2>
+<p>Потолок в программе и потолок в консоли защищают от разного.</p>
+<div class="tw"><table>
+<tr><th></th><th>Потолок в программе</th><th>Потолок в консоли</th></tr>
+<tr><td>Что умеет</td><td>Мягко: перейти в экономный режим, предупредить.</td><td>Жёстко: запросы перестают проходить.</td></tr>
+<tr><td>От чего спасает</td><td>От постепенного роста.</td><td>От ошибки в самой программе: бесконечный цикл, сломанный счётчик, утёкший ключ.</td></tr>
+</table></div>
+<p>Программа не может надёжно ограничить саму себя: если сломалась она, сломан и её счётчик. Утёкший ключ вообще тратит деньги мимо наших программ. Поэтому жёсткий потолок ставят снаружи.</p>
+
+<h2>Что стоит сделать</h2>
+<ol>
+<li><b>Каждой программе — свой ключ</b> с понятным именем. Тогда расход каждой виден отдельно, а утёкший ключ отзывается без остановки остальных.</li>
+<li><b>Жёсткий месячный потолок в консоли</b> — с запасом к обычному расходу, но не в двадцать пять раз.</li>
+<li><b>Без автопополнения</b> — или с осознанной суммой. Положенные заранее деньги сами служат потолком.</li>
+</ol>
+<p>Всё это делается в консоли руками за несколько минут; программы меняются только в одном месте — новым ключом.</p>
+
+<h2>Проверка инструкций</h2>
+<p>В консоли есть и средства, чтобы пробовать запросы до того, как они попадут в бота. Описание этого раздела в документации на 18.12.2026 я не сверял — состав его меняется; смотреть на месте. Надёжная основа от этого не зависит: проверочный набор из <a href="cp-models.html">урока про модели</a>.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Откройте platform.claude.com, раздел расхода: сравните сумму за декабрь с журналом бота (3,87 $ на 18.12). Разница — это всё, чего журнал не видит.</li>
+<li>Посмотрите раздел пределов: стоит ли месячный потолок и включено ли автопополнение.</li>
+<li>Если решите разделить ключи — отправьте запрос ниже.</li>
+</ol>
+<pre class="copy">Найди все программы на сервере, которые используют ключ Claude API, и покажи, какие из них делят один ключ. Подготовь порядок разделения по одному шагу: какой ключ мне создать в консоли и с каким именем, куда его вставить, как проверить. Сами ключи на экран не выводи.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Один ключ на программу — иначе расходы не различить.</li>
+<li>Жёсткий потолок ставится в консоли: программа не может надёжно ограничить саму себя.</li>
+<li>Журнал расходов в программе — хорошо; сверка его с консолью раз в месяц — ещё лучше.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/manage-claude/workspaces">Документация: рабочие пространства</a> и <a href="https://platform.claude.com/docs/en/api/rate-limits">пределы</a>.</li>
+<li><a href="https://academy.claude.com/courses/claude-platform-101">Academy: Claude Platform 101</a> — 13 уроков, полтора часа: весь этот курс от первоисточника, по-английски и с примерами программ.</li>
+<li><a href="https://academy.claude.com/courses/building-with-the-claude-api">Academy: Building with the Claude API</a> — 67 уроков, 9 часов. Самый подробный курс, но по его же пометкам местами устарел: смотреть как справочник.</li>
+<li><a href="https://platform.claude.com/cookbook">Сборник готовых примеров Anthropic</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-agents.html">← Агенты на платформе</a><a class="next" href="index.html">К списку курсов →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

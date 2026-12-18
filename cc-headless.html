@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude без человека · Claude Code</title>
+<meta name="description" content="Вы разберётесь, как устроены наши боты, которые «спрашивают Claude», и что ещё можно так построить.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-headless" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Работа без вас · урок 14 из 16 · 12 мин</p>
+<h1>Claude без человека</h1>
+<p class="lead">Вы разберётесь, как устроены наши боты, которые «спрашивают Claude», и что ещё можно так построить.</p>
+<p class="hook">Вы пишете боту кино: «а сериалы есть?» — и он отвечает по делу, помня предыдущий вопрос. Внутри нет отдельного «мозга бота». Там тот же Claude Code, только без окна.</p>
+
+<h2>Claude как команда</h2>
+<p>Claude Code можно запустить не разговором, а одной командой: <code>claude -p "вопрос"</code>. Он делает работу, печатает ответ и завершается. Это называют режимом <b>без окна</b> (headless). Вызвать такую команду может что угодно: бот, таймер, другая программа.</p>
+<div class="tw"><table>
+<tr><th>Настройка запуска</th><th>Что даёт</th></tr>
+<tr><td><code>--allowedTools</code></td><td>Список разрешённых инструментов — например, только чтение.</td></tr>
+<tr><td><code>--permission-mode dontAsk</code></td><td>Режим для работы без человека: что не разрешено заранее — отклоняется, а не ждёт ответа.</td></tr>
+<tr><td><code>--output-format json</code></td><td>Ответ в виде, удобном программе: текст, расход, номер сессии.</td></tr>
+<tr><td><code>--json-schema</code></td><td>Ответ строго по заданной форме — заполненная карточка вместо рассказа.</td></tr>
+<tr><td><code>--resume номер</code></td><td>Продолжить прежний разговор: бот «помнит» уточнения.</td></tr>
+<tr><td><code>--max-turns</code>, <code>--max-budget-usd</code></td><td>Предел шагов и предел расхода на один запуск.</td></tr>
+</table></div>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Этим мы пользуемся уверенно. Так устроены: ответы на вопросы в трёх ботах (только чтение, разговор с продолжением), разбор почты секретарём (без инструментов, с потолком запусков в сутки), еженедельный осмотр сервера. Всё идёт из лимита подписки, без платных ключей.</p>
+</div>
+
+<h2>Что можно улучшить</h2>
+<div class="tw"><table>
+<tr><th>Сейчас</th><th>Лучше</th></tr>
+<tr><td>Бот ищет в тексте ответа особый блок с предложенным действием и разбирает его сам.</td><td><code>--json-schema</code>: Claude обязан вернуть карточку «ответ + действие» в точной форме. Разбор не ломается.</td></tr>
+<tr><td>Предел — только по времени (три минуты).</td><td>Добавить <code>--max-turns</code>: предел шагов защищает лимит, когда вопрос увёл в долгие поиски.</td></tr>
+<tr><td>Все запуски читают общие файлы правил.</td><td>Службе нужна своя короткая роль, а не правила для разговора с человеком.</td></tr>
+</table></div>
+
+<h2>Три ступени одной лестницы</h2>
+<ul>
+<li><b>Команда <code>claude -p</code></b> — то, что у нас. Просто, хватает для вопроса-ответа.</li>
+<li><b>Agent SDK</b> — тот же движок Claude Code в виде детали для своей программы (на Python или TypeScript). Нужен, когда программа должна вмешиваться в ход работы: подтверждать шаги, подставлять свои инструменты.</li>
+<li><b>Агенты на платформе</b> — движок работает на машинах Anthropic. О них — <a href="cp-agents.html">урок второго курса</a>.</li>
+</ul>
+<p>Граница по правилам: подписка — для собственной работы и собственной автоматизации. Продукт для посторонних людей на входе по подписке строить нельзя — для этого платные ключи.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">Посмотри, как устроен общий модуль «спросить проект» для наших ботов. Ничего не меняй. Расскажи простыми словами: 1) что изменится для меня, если ответ и предложенное действие получать через --json-schema вместо разбора текста; 2) какой предел шагов (--max-turns) разумен и сколько шагов занимали реальные вопросы за последний месяц; 3) какие общие файлы правил читает каждый запуск и что из них боту лишнее. Дай оценку работы в часах и риска.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Любая программа может вызвать Claude Code одной командой и получить ответ.</li>
+<li>У запуска без человека три ограничителя: инструменты, шаги, деньги.</li>
+<li>Программе нужна карточка по форме, а не текст, который приходится разбирать.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Academy: «Задачи по расписанию и режим без окна»</a> — 7 минут.</li>
+<li><a href="https://code.claude.com/docs/en/headless">Документация: запуск без окна</a> и <a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-surfaces.html">← Где живёт Claude Code</a><a class="next" href="cc-schedule.html">Дальше: Расписание и циклы →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

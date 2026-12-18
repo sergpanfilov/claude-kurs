@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подписка или API · Claude Platform</title>
+<meta name="description" content="Вы сможете для любой новой задачи решить, чем её делать: подпиской или платными запросами.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-vs" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Деньги и устройство · урок 1 из 10 · 12 мин</p>
+<h1>Подписка или API</h1>
+<p class="lead">Вы сможете для любой новой задачи решить, чем её делать: подпиской или платными запросами.</p>
+<p class="hook">«Давай всё же бесплатный вариант, лимита у меня остаётся много, непонятно, зачем API». Справедливый вопрос. Ответ на него — не «API лучше», а таблица из четырёх строк.</p>
+
+<h2>Две кассы</h2>
+<p>К одним и тем же моделям Claude ведут две двери с разной оплатой.</p>
+<div class="tw"><table>
+<tr><th></th><th>Подписка</th><th>API (Claude Platform)</th></tr>
+<tr><td>Кто пользуется</td><td>Вы: чат, Claude Code.</td><td>Программа: бот, сайт, служба.</td></tr>
+<tr><td>Оплата</td><td>Раз в месяц, одна сумма.</td><td>За каждый запрос, по счётчику токенов.</td></tr>
+<tr><td>Предел</td><td>Лимит на пять часов и на неделю, общий на всё.</td><td>Сколько положили денег и какой потолок поставили.</td></tr>
+<tr><td>Где управлять</td><td>claude.ai</td><td>Консоль: platform.claude.com</td></tr>
+</table></div>
+<p><b>API</b> — способ, которым одна программа обращается к другой. <b>Токен</b> — кусочек слова, единица счёта: и то, что отправлено модели, и то, что она написала, меряется в токенах.</p>
+<p>Через подписку тоже можно автоматизировать собственную работу — запуском Claude Code без окна (урок <a href="cc-headless.html">первого курса</a>). Этим мы и пользуемся.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>По подписке: вся работа в сессиях, ответы ботов на вопросы, секретарь, осмотр сервера. По API: разбор находок и новостей, утренняя и субботняя газета, вечерний блиц, разбор сообщений мастерской, кнопка «Развить» на сайте планшета. Расход по журналу одного бота: октябрь — <b>0,32 $</b>, ноябрь — <b>0,18 $</b>, 18 дней декабря — <b>3,87 $</b>, из них 3,14 $ — три субботние газеты.</p>
+</div>
+
+<h2>Как выбирать</h2>
+<div class="tw"><table>
+<tr><th>Признак задачи</th><th>Куда</th><th>Почему</th></tr>
+<tr><td>Много мелких запросов круглые сутки</td><td>API, лёгкая модель</td><td>Стоит центы и не трогает лимит, нужный вам для работы.</td></tr>
+<tr><td>Редкая, но тяжёлая: читать файлы, искать, рассуждать</td><td>подписка</td><td>По API такой запуск стоил бы доллары; в лимите он незаметен.</td></tr>
+<tr><td>Должна сработать, даже когда лимит исчерпан</td><td>API</td><td>Утренняя сводка не должна зависеть от того, сколько вы работали вчера.</td></tr>
+<tr><td>Пользуются посторонние люди</td><td>только API</td><td>Правила запрещают строить продукт для других на входе по подписке.</td></tr>
+</table></div>
+<p>Наше нынешнее деление этому соответствует. Запомнить стоит третью строку: когда лимит «на 96 %», боты на API продолжают работать, а всё, что на подписке, встаёт вместе с вами.</p>
+
+<h2>Сколько стоит запрос</h2>
+<p>Цена — за миллион токенов, отдельно за вход и за выход. Разбор одной находки лёгкой моделью: около 3 000 токенов на вход и 500 на выход — это <b>0,0006 $</b>. Тысяча находок — шестьдесят центов. Та же тысяча на самой сильной модели — сорок четыре доллара. Выбор модели важнее всех остальных способов экономии; о нём — <a href="cp-models.html">через урок</a>.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">Собери таблицу всех мест на сервере, где программы обращаются к Claude: что за задача, подписка или API, какая модель, как часто, сколько стоит в месяц (по журналам расходов, где они есть). Отметь строки, где выбор кассы спорный по четырём признакам: частота, тяжесть, должна ли работать при исчерпанном лимите, пользуются ли посторонние. Ничего не меняй.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Подписка — для вас и вашей автоматизации; API — для программ, с оплатой по счётчику.</li>
+<li>Мелкое и частое — на API лёгкой моделью; редкое и тяжёлое — на подписку.</li>
+<li>То, что должно работать всегда, не должно зависеть от вашего лимита.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform">Academy: «Что такое Claude Platform»</a> — 6 минут.</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Документация: цены</a>.</li>
+<li>В курсе Academy сказано, что некоторые планы подписки включают ежемесячный кредит на API, который получают, связав аккаунт с консолью. Входит ли он в наш план — стоит проверить в настройках оплаты.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><span></span><a class="next" href="cp-request.html">Дальше: Запрос изнутри →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

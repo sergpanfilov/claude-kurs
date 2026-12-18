@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание и циклы · Claude Code</title>
+<meta name="description" content="Вы научитесь поручать Claude повторяющуюся работу: «проверяй каждые десять минут» и «делай каждое утро».">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-schedule" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Работа без вас · урок 15 из 16 · 10 мин</p>
+<h1>Расписание и циклы</h1>
+<p class="lead">Вы научитесь поручать Claude повторяющуюся работу: «проверяй каждые десять минут» и «делай каждое утро».</p>
+<p class="hook">«Сообщай мне о динамике, чтобы я понимал, что ты работаешь, а не завис». Это просьба о цикле: каждые несколько минут посмотреть и сказать. Для неё есть команда.</p>
+
+<h2>Три вида повторяющейся работы</h2>
+<div class="tw"><table>
+<tr><th>Что</th><th>Где работает</th><th>Команда</th><th>Для чего</th></tr>
+<tr><td><b>Цикл</b></td><td>В открытой сессии, пока она жива.</td><td><code>/loop 10m проверь сборку</code></td><td>Следить за тем, что идёт прямо сейчас.</td></tr>
+<tr><td><b>Работа до условия</b></td><td>В открытой сессии.</td><td><code>/goal все проверки проходят</code></td><td>«Не останавливайся, пока не будет так».</td></tr>
+<tr><td><b>Облачная задача</b></td><td>На машинах Anthropic, сервер не нужен.</td><td><code>/schedule</code></td><td>Каждое утро, каждую неделю — без нас.</td></tr>
+</table></div>
+<p><b>Цикл.</b> Без указания промежутка Claude сам выбирает паузу — от минуты до часа, по обстановке. Цикл живёт вместе с сессией и сам заканчивается через несколько дней.</p>
+<p><b>Работа до условия.</b> Отдельный проверяющий после каждого шага смотрит, выполнено ли условие, и не даёт остановиться раньше. Условие должно быть проверяемым — см. урок <a href="cc-task.html">про постановку</a>.</p>
+<p><b>Облачная задача</b> — это запрос, хранилище на GitHub и расписание (не чаще раза в час). Каждый запуск начинается со свежей копии хранилища, результат уходит в отдельную ветку. Важное ограничение: она <b>не видит наш сервер</b> — ни файлов, ни служб, ни дисков.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Команды <code>/loop</code>, <code>/goal</code> и <code>/schedule</code> не использовались; встроенное расписание пробовали дважды. Повторяющаяся работа у нас сделана иначе: таймеры сервера, которые запускают Claude без окна (еженедельный осмотр) или обычные скрипты (сводки, бэкапы). Ожидание внутри сессий — около двухсот самодельных циклов «подожди и проверь».</p>
+</div>
+
+<h2>Что чем делать</h2>
+<div class="tw"><table>
+<tr><th>Задача</th><th>Чем</th><th>Почему</th></tr>
+<tr><td>Следить за долгой загрузкой, сборкой, печатью</td><td><code>/loop</code></td><td>Нужно сейчас и только в этой сессии.</td></tr>
+<tr><td>Довести до прохождения проверочного списка</td><td><code>/goal</code></td><td>Есть чёткое условие готовности.</td></tr>
+<tr><td>Осмотр сервера, разбор почты, сводки</td><td>таймер сервера + Claude без окна</td><td>Нужен доступ к самому серверу. Так и оставить.</td></tr>
+<tr><td>Раз в неделю проверить, не устарели ли ссылки и факты в курсах</td><td>облачная задача</td><td>Всё лежит на GitHub, сервер не нужен; работает, даже если дома нет света.</td></tr>
+</table></div>
+<p>Вывод: наши таймеры — правильное решение для всего, что касается сервера. Облачные задачи их не заменяют, а закрывают то, что от сервера не зависит. Заводятся они из обычного входа в аккаунт; с годовым ключом сессии сервера их, скорее всего, не увидят — проще создать на claude.ai/code.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>В следующий раз, когда что-то долго выполняется, вместо «сообщай о динамике» введите цикл ниже.</li>
+<li>Остановить: попросить словами «останови цикл».</li>
+</ol>
+<pre class="copy">/loop 5m Посмотри, как идёт работа. Напиши одну строку: что сделано с прошлой проверки и сколько осталось. Если ничего не изменилось за две проверки подряд — разберись почему и скажи мне.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>«Следи» — это <code>/loop</code>; «не останавливайся, пока…» — это <code>/goal</code>.</li>
+<li>Всё, что касается сервера, остаётся на таймерах сервера.</li>
+<li>Облачная задача — для работы, которая целиком живёт на GitHub.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Academy: «Задачи по расписанию и режим без окна»</a>.</li>
+<li><a href="https://code.claude.com/docs/en/scheduled-tasks">Документация: циклы в сессии</a>, <a href="https://code.claude.com/docs/en/routines">облачные задачи</a>, <a href="https://code.claude.com/docs/en/goal">работа до условия</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-headless.html">← Claude без человека</a><a class="next" href="cc-plan30.html">Дальше: План на 30 дней →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

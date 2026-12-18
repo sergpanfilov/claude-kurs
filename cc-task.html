@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Постановка задачи: дайте способ проверить · Claude Code</title>
+<meta name="description" content="Вы научитесь ставить задачу так, чтобы Claude сам видел, справился он или нет, — и реже слышать от себя «я же говорил».">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-task" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Сессия под контролем · урок 4 из 16 · 12 мин</p>
+<h1>Постановка задачи: дайте способ проверить</h1>
+<p class="lead">Вы научитесь ставить задачу так, чтобы Claude сам видел, справился он или нет, — и реже слышать от себя «я же говорил».</p>
+<p class="hook">«Сериал опять распознан неверно, ты вроде чинил эту проблему». Чинил. Но откуда Claude было знать, что починил, если проверить он мог только глазами?</p>
+
+<h2>Главный приём: дайте способ проверить</h2>
+<p>Руководство Anthropic по работе с Claude Code называет это самым действенным приёмом: вместе с задачей дать <b>способ убедиться, что она решена</b>. Тогда Claude работает кругами — сделал, проверил, поправил — и останавливается на результате, а не на «вроде готово».</p>
+<div class="tw"><table>
+<tr><th>Вместо</th><th>Лучше</th></tr>
+<tr><td>«Почини распознавание сериалов»</td><td>«…и заведи список из десяти названий, которые раньше ломались. После правки прогони весь список и покажи таблицу».</td></tr>
+<tr><td>«Кнопка вылезает за экран»</td><td>«…сделай снимки страницы при ширине 380 и 1280 и убедись по ним, что кнопка видна без прокрутки».</td></tr>
+<tr><td>«Сделай корпус»</td><td>«…перед показом сверь размеры с чертежом кнопки и разъёмов и перечисли, что с чем сверил».</td></tr>
+</table></div>
+<p>Список из первой строки остаётся в проекте. Через месяц любая правка прогоняется по нему снова — так «опять» исчезает.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Половина запросов короче <b>58 знаков</b>. Около <b>50</b> запросов содержат «я же», «опять», «снова». Файл упоминается через <code>@</code> всего 7 раз, вопрос с вариантами Claude задавал 18 раз. Картинки, наоборот, наша сильная сторона: 196.</p>
+</div>
+
+<h2>Ещё три привычки</h2>
+<p><b>Покажите место.</b> Знак <code>@</code> и путь прикрепляют файл к запросу сразу: Claude не тратит шаги на поиск. Снимок экрана вставляется через <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+<p><b>Пусть сначала спросит.</b> Перед большой задачей попросите Claude расспросить вас. Он задаст вопросы с вариантами — и всплывёт то, о чём вы не подумали сказать.</p>
+<p><b>Две поправки — и заново.</b> Если вы дважды поправили Claude в одном и том же, а он снова ошибся — на столе уже слишком много неудачных попыток. Отмотайте (<a href="cc-rewind.html">Esc Esc</a>) или начните с чистого листа с более точной постановкой: в неё войдёт то, что вы поняли за эти две попытки.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Возьмите ближайшую задачу крупнее «поправь слово».</li>
+<li>Отправьте запрос ниже вместо обычной постановки и ответьте на вопросы.</li>
+</ol>
+<pre class="copy">Задача: [одной фразой]. Прежде чем что-то делать, задай мне вопросы с вариантами ответа — про цель, ограничения и про то, что считать готовым. Потом предложи способ проверки, который сможешь выполнить сам, и только после моего «да» начинай.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>К задаче прикладывается способ проверки: список примеров, снимок, ожидаемый вывод.</li>
+<li>Проверочный список живёт в проекте и прогоняется при каждой правке.</li>
+<li>После двух неудачных поправок — не третья поправка, а новый заход.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow">Academy: «Изучить → спланировать → сделать → сохранить»</a> — урок вводного курса.</li>
+<li><a href="https://code.claude.com/docs/en/best-practices">Документация: лучшие приёмы работы с Claude Code</a> — первоисточник этого урока.</li>
+<li>У нас уже есть общее правило «сначала цифры, потом вопрос» для развилок. В уроке <a href="cc-skills.html">про навыки</a> оно превращается в команду.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-modes.html">← Режимы, модель и усилие</a><a class="next" href="cc-memory.html">Дальше: Память и правила: CLAUDE.md →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Контекст: рабочий стол, который кончается · Claude Code</title>
+<meta name="description" content="Вы научитесь видеть, чем занята память разговора, и решать, когда её сжать, а когда начать с чистого листа.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-context" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Сессия под контролем · урок 1 из 16 · 12 мин</p>
+<h1>Контекст: рабочий стол, который кончается</h1>
+<p class="lead">Вы научитесь видеть, чем занята память разговора, и решать, когда её сжать, а когда начать с чистого листа.</p>
+<p class="hook">К сотому запросу в одной сессии Claude начинает «забывать», о чём договорились в начале. Он не устал. У него кончился стол.</p>
+
+<h2>Что такое контекст</h2>
+<p><b>Контекст</b> — это всё, что Claude видит в данный момент: ваш разговор, прочитанные файлы, вывод каждой команды, файлы правил, описания инструментов. Представьте рабочий стол: каждая прочитанная страница остаётся лежать на нём. Стол большой, но не бесконечный.</p>
+<p>Когда стол заполняется, Claude Code делает <b>автосжатие</b>: заменяет старую часть разговора кратким пересказом. Пересказ хранит суть, но теряет подробности — точную формулировку вашего решения, номер детали, причину отказа от варианта. Отсюда «я же говорил».</p>
+<p>Вторая цена: с каждым шагом модель заново просматривает весь стол. Чем он полнее, тем больше лимита уходит на каждый следующий ответ.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Автосжатие срабатывало <b>89 раз</b>. В восьми самых длинных сессиях — от 84 до 126 запросов подряд. Команды <code>/context</code>, <code>/compact</code> и <code>/clear</code> не вводились ни разу: столом управлял случай.</p>
+</div>
+
+<h2>Четыре команды</h2>
+<div class="tw"><table>
+<tr><th>Команда</th><th>Что делает</th><th>Когда</th></tr>
+<tr><td><code>/context</code></td><td>Показывает, чем и насколько занят стол.</td><td>Когда ответы стали медленнее или Claude путается.</td></tr>
+<tr><td><code>/compact что сохранить</code></td><td>Сжимает разговор сейчас, и вы сами говорите, что нельзя потерять.</td><td>Закончили этап, впереди следующий по той же теме.</td></tr>
+<tr><td><code>/clear</code></td><td>Начинает разговор с чистого стола. Файлы правил и память проекта остаются.</td><td>Переходите к другой задаче.</td></tr>
+<tr><td><code>/btw вопрос</code></td><td>Побочный вопрос: ответ не остаётся на столе.</td><td>«Кстати, а что значит…» посреди работы.</td></tr>
+</table></div>
+<p>Команды вводятся в то же поле, что и запрос, первым знаком — косая черта. Если в панели VS Code какой-то команды нет, она есть в терминале (<code>claude</code>).</p>
+
+<h2>Правило: одна задача — одна сессия</h2>
+<p>Самая частая причина переполнения — «заодно»: чинили бота кино, заодно спросили про корпус лампы, заодно поправили сайт. Каждая тема оставляет на столе свои файлы, и они мешают следующей.</p>
+<p>Перед <code>/clear</code> попросите Claude записать состояние в файл проекта. Тогда новая сессия начнёт с короткой записи вместо ста страниц переписки.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>В любой идущей сессии введите <code>/context</code> и посмотрите, что занимает больше всего места.</li>
+<li>Закончив кусок работы, отправьте запрос ниже, затем введите <code>/clear</code>.</li>
+<li>Начните следующую задачу фразой «прочитай HANDOFF.md и продолжай».</li>
+</ol>
+<pre class="copy">Запиши в HANDOFF.md проекта: что сделано в этой сессии, какие решения я принял (дословно), что не закончено и с чего начать в следующий раз. Коротко, без истории поисков.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Контекст — стол конечного размера; автосжатие теряет подробности.</li>
+<li>Сменили тему — <code>/clear</code>. Закончили этап — <code>/compact</code> с указанием, что сохранить.</li>
+<li>Важное живёт в файлах проекта, а не в разговоре.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-101/context-management">Academy: «Управление контекстом»</a> — урок вводного курса, по-английски.</li>
+<li><a href="https://code.claude.com/docs/en/context-window">Документация: окно контекста</a> — что именно в него попадает и что переживает сжатие.</li>
+<li><a href="https://code.claude.com/docs/en/interactive-mode">Документация: работа в сессии</a> — <code>/btw</code>, <code>/recap</code>, очередь сообщений.</li>
+<li>Тонкость: правила, привязанные к папкам, после сжатия возвращаются не сразу, а когда Claude снова откроет файл из этой папки.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><span></span><a class="next" href="cc-rewind.html">Дальше: Возврат назад и продолжение сессий →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

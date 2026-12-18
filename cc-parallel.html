@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Параллельная работа · Claude Code</title>
+<meta name="description" content="Вы узнаете, как вести несколько работ одновременно, чтобы они не мешали друг другу, и во что это обходится.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-parallel" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Больше рук и больше глаз · урок 9 из 16 · 12 мин</p>
+<h1>Параллельная работа</h1>
+<p class="lead">Вы узнаете, как вести несколько работ одновременно, чтобы они не мешали друг другу, и во что это обходится.</p>
+<p class="hook">«Тридцать минут безделья — это долго, можно ли что-то дальше делать по плану?» Можно. Вопрос только в том, чтобы две работы не наступали друг другу на файлы и не съели лимит до обеда.</p>
+
+<h2>Четыре способа работать параллельно</h2>
+<div class="tw"><table>
+<tr><th>Способ</th><th>Как</th><th>Когда</th></tr>
+<tr><td><b>В фон</b></td><td><kbd>Ctrl</kbd>+<kbd>B</kbd> уводит идущую задачу в фон; список — <code>/tasks</code>.</td><td>Долгая сборка, загрузка, замер: вы продолжаете разговор.</td></tr>
+<tr><td><b>Очередь</b></td><td>Пишете следующий запрос, пока Claude работает, — он встанет в очередь.</td><td>Следующая задача уже ясна.</td></tr>
+<tr><td><b>Рабочая копия</b></td><td><code>claude --worktree имя</code> — сессия получает отдельную копию папки проекта.</td><td>Две сессии в одном проекте правят разное.</td></tr>
+<tr><td><b>Фоновые сессии</b></td><td><code>claude --bg "задача"</code> запускает сессию без окна; <code>claude agents</code> показывает все.</td><td>Раздать несколько независимых задач и вернуться к результатам.</td></tr>
+</table></div>
+<p><b>Рабочая копия</b> (worktree) — средство git: та же история проекта, но отдельная папка с файлами. Сессии не видят недоделанных правок друг друга, а готовое потом сливается.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>На сервере часто идёт несколько сессий в одной папке. Защищаемся правилом: «коммитить только свои пути, чужое не откатывать молча». Рабочие копии пробовали <b>2 раза</b>. Фон используем: 281 фоновая команда и 151 фоновый помощник. Ожидание делалось вручную — около двухсот циклов «подожди и проверь» в терминале.</p>
+</div>
+
+<h2>Большие оркестры</h2>
+<p>Для задач на десятки помощников есть два механизма. Упоминаю их, чтобы вы знали названия; оба расходуют лимит кратно.</p>
+<ul>
+<li><b>Сценарий</b> (workflow) — Claude пишет программу, которая раздаёт задания помощникам и собирает результаты по этапам. Включается, только если вы сами попросили «используй сценарий» или написали слово <code>ultracode</code>. Так делался второй цикл доводки курса про AI.</li>
+<li><b>Команда агентов</b> (agent teams) — несколько сессий, которые переписываются между собой. Пока опытная возможность.</li>
+</ul>
+
+<h2>Сколько это стоит</h2>
+<p>Наш собственный замер с доводки курса: при двух помощниках одновременно одно пятичасовое окно лимита — это примерно миллион написанных токенов. У сервера четыре потока процессора, поэтому больше двух тяжёлых помощников разом он не тянет. Параллельность не делает работу дешевле — она делает её быстрее за те же или большие деньги. Перед запуском оркестра стоит спросить оценку расхода.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Когда Claude запустит что-то долгое, нажмите <kbd>Ctrl</kbd>+<kbd>B</kbd> и задайте следующий вопрос.</li>
+<li>Когда понадобится вторая сессия в том же проекте — запустите её с рабочей копией.</li>
+</ol>
+<pre class="copy">Мне нужно вести в этом проекте две работы одновременно: [первая] и [вторая]. Объясни простыми словами, как разнести их по рабочим копиям (worktree), что мне запустить для второй сессии и как потом соединить результаты. Что из несохранённого в проекте при этом может потеряться?</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Ждать не обязательно: фон и очередь есть в каждой сессии.</li>
+<li>Две сессии в одной папке — повод для рабочей копии, а не только для осторожности.</li>
+<li>Оркестр из помощников — по вашему слову и после оценки расхода.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Academy: «Управление длинными сессиями»</a> — 6 минут; там же про рабочие копии.</li>
+<li><a href="https://code.claude.com/docs/en/worktrees">Документация: рабочие копии</a>, <a href="https://code.claude.com/docs/en/agent-view">фоновые сессии</a>, <a href="https://code.claude.com/docs/en/workflows">сценарии</a>, <a href="https://code.claude.com/docs/en/agent-teams">команды агентов</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-subagents.html">← Свои помощники</a><a class="next" href="cc-review.html">Дальше: Проверка работы →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

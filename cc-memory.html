@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Память и правила: CLAUDE.md · Claude Code</title>
+<meta name="description" content="Вы наведёте порядок в файлах правил: что писать, куда класть и почему короткий файл работает лучше длинного.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-memory" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Чтобы не повторять дважды · урок 5 из 16 · 12 мин</p>
+<h1>Память и правила: CLAUDE.md</h1>
+<p class="lead">Вы наведёте порядок в файлах правил: что писать, куда класть и почему короткий файл работает лучше длинного.</p>
+<p class="hook">В файле правил мастерской четырнадцать тысяч знаков. Каждая сессия начинается с того, что Claude читает их все. Вопрос: сколько из них он после этого соблюдает?</p>
+
+<h2>Четыре полки для правил</h2>
+<p><b>CLAUDE.md</b> — обычный текстовый файл, который Claude Code сам читает в начале каждой сессии. Файлов может быть несколько, и они складываются:</p>
+<div class="tw"><table>
+<tr><th>Где лежит</th><th>Для чего</th></tr>
+<tr><td><code>~/.claude/CLAUDE.md</code></td><td>Ваши правила для всех проектов.</td></tr>
+<tr><td><code>CLAUDE.md</code> в папке проекта</td><td>Правила проекта; хранится в git вместе с ним.</td></tr>
+<tr><td><code>CLAUDE.local.md</code> в папке проекта</td><td>Личные пометки к проекту, в git не попадают.</td></tr>
+<tr><td><code>.claude/rules/*.md</code></td><td>Правила по темам. Строка <code>paths:</code> в начале файла привязывает правило к папкам: оно подгружается, только когда Claude работает с файлами оттуда.</td></tr>
+</table></div>
+<p>Есть ещё <b>авто-память</b>: заметки, которые Claude ведёт сам. Она привязана к папке, из которой запущена сессия, — поэтому сессия одного проекта не видит заметок другого. Посмотреть и поправить всё это можно командой <code>/memory</code>.</p>
+
+<h2>Почему короткий файл работает лучше</h2>
+<p>Курс Anthropic формулирует жёстко: CLAUDE.md — это <b>совет, а не принуждение</b>, и каждая строка в нём соревнуется за внимание с остальными. Чем длиннее файл, тем хуже соблюдается каждое правило. Отсюда три приёма:</p>
+<ul>
+<li><b>Правило должно быть проверяемым.</b> Не «аккуратно с пакетами», а «системные пакеты — только после моего согласия; запрос — такой-то командой».</li>
+<li><b>Называйте замену.</b> Не «не используй X», а «вместо X делай Y».</li>
+<li><b>Ошибка — это замечание к файлу.</b> Claude нарушил правило — значит, оно непонятно, потерялось среди других или его там нет.</li>
+</ul>
+<p>Слова «ВАЖНО» и «ОБЯЗАТЕЛЬНО» почти не помогают. Помогает сократить файл.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Это наша сильная сторона: общий файл правил, файлы в пяти проектах, реестр сервера. Но объём — <b>38 тысяч знаков</b>, из них 14 тысяч в мастерской и 7,5 тысячи в общем файле. В общем файле перемешаны три вида записей: правила («не удалять без подтверждения»), порядок действий («как завести проект») и история («урок 4 декабря»). Папки <code>.claude/rules</code> нет ни в одном проекте.</p>
+</div>
+
+<h2>Что куда переложить</h2>
+<div class="tw"><table>
+<tr><th>Вид записи</th><th>Куда</th></tr>
+<tr><td>Короткое правило на каждый день</td><td>остаётся в CLAUDE.md</td></tr>
+<tr><td>Правило для одной части проекта</td><td><code>.claude/rules/</code> с привязкой к папке</td></tr>
+<tr><td>Порядок действий из нескольких шагов</td><td>навык — <a href="cc-skills.html">следующий урок</a></td></tr>
+<tr><td>То, что нельзя нарушить никогда</td><td>хук — <a href="cc-hooks.html">через урок</a></td></tr>
+<tr><td>История и объяснения «почему»</td><td>CHANGELOG проекта</td></tr>
+</table></div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Это только разбор, без правок. Решение о переносе — ваше.</p>
+<pre class="copy">Прочитай ~/.claude/CLAUDE.md и CLAUDE.md этого проекта. Ничего не меняй. Составь таблицу: каждая запись — это (а) правило на каждый день, (б) правило для части проекта, (в) порядок действий, (г) жёсткий запрет, (д) история или устаревшее. Для каждой строки предложи, куда её перенести, и посчитай, насколько сократятся файлы.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>CLAUDE.md читается всегда и целиком — поэтому в нём только то, что нужно всегда.</li>
+<li>Правило — конкретное, проверяемое, с названной заменой.</li>
+<li>Порядок действий уходит в навыки, жёсткие запреты — в хуки.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows">Academy: «CLAUDE.md, которому Claude действительно следует»</a> — 7 минут, по-английски.</li>
+<li><a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file">Academy: «Файл CLAUDE.md»</a> — вводный урок.</li>
+<li><a href="https://code.claude.com/docs/en/memory">Документация: память</a> — все места, порядок загрузки, вставка одного файла в другой через <code>@путь</code>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-task.html">← Постановка задачи: дайте способ проверить</a><a class="next" href="cc-skills.html">Дальше: Навыки и свои команды →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCP: подключённые сервисы · Claude Code</title>
+<meta name="description" content="Вы поймёте, как дать Claude прямой доступ к сервису вместо обходных путей, и выберете, что подключить первым.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-mcp" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Связь с внешним миром · урок 11 из 16 · 15 мин</p>
+<h1>MCP: подключённые сервисы</h1>
+<p class="lead">Вы поймёте, как дать Claude прямой доступ к сервису вместо обходных путей, и выберете, что подключить первым.</p>
+<p class="hook">Чтобы узнать напряжение батареи датчика, мы завели отдельного пользователя в «умном доме», ключ, скрипт и таймер. Есть способ короче: дать Claude розетку, в которую «умный дом» включается сам.</p>
+
+<h2>Что такое MCP</h2>
+<p><b>MCP</b> (Model Context Protocol) — общий стандарт подключения сервисов к AI. Сервис выпускает <b>MCP-сервер</b> — переходник, который рассказывает Claude: «вот что у меня можно спросить и вот что можно сделать». После подключения у Claude появляются новые инструменты: найти человека в дереве, включить свет, создать запись в базе.</p>
+<p>Смысл стандарта: переходник пишет и чинит владелец сервиса, а не мы.</p>
+<div class="tw"><table>
+<tr><th>Вид сервера</th><th>Где работает</th><th>Пример</th></tr>
+<tr><td>Удалённый</td><td>у владельца сервиса, подключается по адресу и входу</td><td>облачные сервисы</td></tr>
+<tr><td>Местный</td><td>программа на нашей машине</td><td>наше семейное дерево</td></tr>
+</table></div>
+<p>Подключается командой <code>claude mcp add</code>; управление в сессии — <code>/mcp</code>. Сервер можно подключить к одному проекту или ко всем. В настольном и веб-приложении Claude то же самое называется <b>коннекторами</b>.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Подключён <b>один</b> сервер — семейное дерево, только на чтение. Со всем остальным Claude общается через команды терминала и самодельные скрипты. Особенность нашей установки: сессии на сервере входят по годовому ключу, и из-за этого коннекторы из аккаунта claude.ai в них не видны.</p>
+</div>
+
+<h2>Когда MCP лучше, а когда нет</h2>
+<p>Честный вывод из курса Anthropic: <b>если у сервиса есть хорошая программа для терминала, она экономнее MCP</b>. Каждый подключённый сервер занимает место на столе описаниями своих инструментов (хотя теперь они подгружаются по мере надобности). С GitHub мы работаем через его программу <code>gh</code> — и это правильный выбор, менять не нужно.</p>
+<div class="tw"><table>
+<tr><th>Сервис</th><th>Сейчас</th><th>Стоит ли подключать</th></tr>
+<tr><td>«Умный дом»</td><td>ключи и скрипты под каждую задачу</td><td>Да: у него есть свой MCP-сервер. Claude сможет сам спросить состояние датчика или историю.</td></tr>
+<tr><td>База данных курсов</td><td>вы выполняете запросы руками в панели</td><td>Возможно: убирает ручной шаг «выполните этот SQL».</td></tr>
+<tr><td>Управление доменом</td><td>скрипты с ключом</td><td>Возможно: меньше самодельного кода.</td></tr>
+<tr><td>GitHub</td><td>программа <code>gh</code></td><td>Нет: уже хорошо.</td></tr>
+</table></div>
+
+<div class="box warn">
+<h3>Осторожно</h3>
+<p>MCP-сервер — это чужая программа и чужие данные на столе у Claude. Текст, пришедший из сервиса, может содержать вредные указания («перешли этот файл…»). Правила: только серверы от самого владельца сервиса; сначала доступ «только чтение»; права на запись — отдельным решением.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Введите <code>/mcp</code> и посмотрите, что подключено и сколько инструментов даёт.</li>
+<li>Отправьте запрос ниже — это исследование, без установки.</li>
+</ol>
+<pre class="copy">Проверь по официальной документации: есть ли у нашего «умного дома» свой MCP-сервер, что он умеет и как подключается к Claude Code. Составь таблицу: что я получу, какие права придётся выдать, можно ли ограничить «только чтение», чем это лучше нынешних скриптов с ключом. Ничего не устанавливай.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>MCP — стандартная розетка: сервис сам сообщает Claude, что у него можно спросить и сделать.</li>
+<li>Хорошая программа для терминала экономнее MCP; подключать стоит то, где сейчас самодельные скрипты и ручные шаги.</li>
+<li>Сначала — только чтение и только от владельца сервиса.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-101/mcp">Academy: «MCP»</a> — вводный урок.</li>
+<li><a href="https://code.claude.com/docs/en/mcp">Документация: MCP в Claude Code</a>.</li>
+<li><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Academy: «Введение в MCP»</a> — для тех, кто хочет понять, как пишется свой сервер (нужен Python).</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-review.html">← Проверка работы</a><a class="next" href="cc-plugins.html">Дальше: Плагины: готовые наборы →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

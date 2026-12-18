@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Документы и цитаты · Claude Platform</title>
+<meta name="description" content="Вы увидите, как давать модели PDF и получать ответ со ссылкой на точное место в документе.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-files" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Умнее · урок 8 из 10 · 10 мин</p>
+<h1>Документы и цитаты</h1>
+<p class="lead">Вы увидите, как давать модели PDF и получать ответ со ссылкой на точное место в документе.</p>
+<p class="hook">У нас есть правило: проверять по первоисточникам, со ссылкой и датой. Ссылка на документ в сто страниц — слабая ссылка. Сильная — «страница 14, вот эта фраза».</p>
+
+<h2>Модель читает документы</h2>
+<p>В запрос можно положить не только текст:</p>
+<ul>
+<li><b>Картинки</b> — фото, снимок экрана, скан. Этим пользуются наши боты: фото находки, фото детали.</li>
+<li><b>PDF целиком</b> — модель видит и текст, и вид каждой страницы: таблицы, печати, схемы.</li>
+</ul>
+<p>Большие и часто нужные файлы можно один раз <b>загрузить на хранение</b> (Files API) и потом ссылаться на них по номеру, не отправляя каждый раз заново. Вместе с кэшем из <a href="cp-caching.html">урока про экономию</a> это и есть способ «много вопросов к одному большому документу».</p>
+
+<h2>Цитаты с адресом</h2>
+<p>Настройка <b>цитат</b> (citations) меняет вид ответа. Каждое утверждение модели сопровождается точным местом в документе: для PDF — номер страницы и дословный отрывок.</p>
+<div class="tw"><table>
+<tr><th>Без цитат</th><th>С цитатами</th></tr>
+<tr><td>«Срок действия допуска — пять лет».</td><td>«Срок действия допуска — пять лет» → стр. 14: дословная фраза из документа.</td></tr>
+<tr><td>Проверить — перечитать документ.</td><td>Проверить — открыть страницу 14.</td></tr>
+<tr><td>Модель может «вспомнить» то, чего в документе нет.</td><td>Утверждение без опоры в документе видно сразу: у него нет адреса.</td></tr>
+</table></div>
+<p>Отрывок берётся из документа программно, а не пересказывается моделью, — подделать его она не может.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Картинки в запросах — да. PDF целиком, хранение файлов и цитаты — <b>нет</b> нигде. Там, где мы работаем с документами, текст сначала вытаскивается из PDF отдельными программами, а ссылки на места в документе собираются вручную или не собираются.</p>
+</div>
+
+<h2>Где это пригодится</h2>
+<ul>
+<li><b>Законы, нормы, официальные образцы</b> — ответ «можно ли и на каком основании» с номером страницы.</li>
+<li><b>Счета и договоры</b> — сумма и срок с указанием места, откуда они взяты.</li>
+<li><b>Архивные документы</b> — что именно написано в записи и на каком листе.</li>
+<li><b>Техническая документация деталей</b> — размер или предельный ток со страницей из описания. Это прямо отвечает на замечание «качество детали — это ещё и наличие документации с размерами».</li>
+</ul>
+<p>Ограничение: скан рукописи модель читает как картинку. Цитата с дословным отрывком требует, чтобы в PDF был текстовый слой.</p>
+
+<h2>Модель создаёт документы</h2>
+<p>Обратное направление — <b>навыки на платформе</b>: готовые умения создавать настоящие файлы Word, Excel, PowerPoint и PDF. Модель не описывает таблицу словами, а возвращает файл.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<p>Проба в сессии Claude Code, без программирования: возьмите любой PDF с правилами или описанием детали.</p>
+<pre class="copy">Прочитай @[путь к PDF]. Ответь на вопрос: [вопрос]. К каждому утверждению — номер страницы и дословная фраза из документа. Если в документе ответа нет — так и скажи, не дополняй от себя. Затем объясни, как то же самое сделать в боте через настройку цитат в API и сколько стоил бы один такой вопрос.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Модель читает PDF целиком — с таблицами и видом страниц.</li>
+<li>Цитаты дают каждому утверждению адрес: страницу и дословный отрывок.</li>
+<li>Утверждение без адреса — повод не верить.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Документация: цитаты</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">работа с PDF</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/files">хранение файлов</a>.</li>
+<li><a href="https://academy.claude.com/courses/building-with-the-claude-api/citations">Academy: «Цитаты»</a> — урок большого курса по API.</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Документация: навыки на платформе</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-server-tools.html">← Инструменты на стороне Anthropic</a><a class="next" href="cp-agents.html">Дальше: Агенты на платформе →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

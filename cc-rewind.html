@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Возврат назад и продолжение сессий · Claude Code</title>
+<meta name="description" content="Вы сможете отменить неудачный поворот вместе с правками файлов и вернуться во вчерашний разговор.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-rewind" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Сессия под контролем · урок 2 из 16 · 10 мин</p>
+<h1>Возврат назад и продолжение сессий</h1>
+<p class="lead">Вы сможете отменить неудачный поворот вместе с правками файлов и вернуться во вчерашний разговор.</p>
+<p class="hook">«Нет, это не решение, вернись к моей исходной постановке». Что происходит после такой фразы? Claude переделывает руками — поверх уже испорченного. А можно просто отмотать.</p>
+
+<h2>Возврат: Esc Esc</h2>
+<p>Перед каждой правкой файла Claude Code сам делает <b>контрольную точку</b> — снимок состояния. Двойное нажатие <kbd>Esc</kbd> (или команда <code>/rewind</code>) открывает список ваших запросов. Выбираете запрос — и решаете, что вернуть:</p>
+<ul>
+<li><b>файлы</b> — правки отменены, разговор остался;</li>
+<li><b>разговор</b> — Claude «забывает» неудачную ветку, файлы остались;</li>
+<li><b>и то и другое</b> — как будто поворота не было;</li>
+<li><b>пересказ</b> — заменить кусок разговора кратким итогом (экономит стол из <a href="cc-context.html">прошлого урока</a>).</li>
+</ul>
+<p>Возврат разговора важен не меньше возврата файлов: неудачная попытка, оставшись на столе, тянет Claude к тем же ошибкам.</p>
+
+<div class="box warn">
+<h3>Чего возврат не умеет</h3>
+<p>Он отменяет только правки, сделанные инструментами правки файлов. Всё, что Claude сделал <b>командой в терминале</b> — удалил, переместил, перезапустил службу, отправил в интернет, — не отменяется. Правки помощников обычно тоже. Хранится около ста последних точек, примерно месяц. Поэтому возврат — страховка внутри сессии, а сохранность работы по-прежнему держит git.</p>
+</div>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Возвратом не пользовались ни разу. При этом у нас необычный профиль: <b>22 824</b> команды в терминале против <b>990</b> правок файлов. Значит, большую часть нашей работы возврат не покрывает — и правило «коммит после каждого куска» для нас важнее, чем для обычного пользователя.</p>
+</div>
+
+<h2>Продолжение вчерашнего</h2>
+<div class="tw"><table>
+<tr><th>Что нужно</th><th>Как</th></tr>
+<tr><td>Продолжить последний разговор в этой папке</td><td><code>claude --continue</code></td></tr>
+<tr><td>Выбрать разговор из списка</td><td><code>/resume</code> или <code>claude --resume</code></td></tr>
+<tr><td>Дать разговору имя, чтобы найти</td><td><code>/rename корпус-лампы</code></td></tr>
+<tr><td>Попробовать другой путь, не теряя текущего</td><td><code>/branch</code> — разговор раздваивается</td></tr>
+</table></div>
+<p>Продолжать старую сессию стоит, когда в ней остался ценный накопленный контекст. Если прошло несколько дней и сессия была длинной — дешевле начать новую с записи о состоянии.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>В рабочей сессии нажмите <kbd>Esc</kbd> два раза и просто посмотрите список точек. Выйдите через <kbd>Esc</kbd>, ничего не меняя.</li>
+<li>Назовите сессию: <code>/rename</code> и короткое имя.</li>
+<li>В следующий раз, когда захочется написать «верни как было», сначала отмотайте, а потом дайте новую постановку.</li>
+</ol>
+<pre class="copy">Перед тем как менять службы, удалять или перемещать файлы командами — сделай коммит текущего состояния и скажи мне одной строкой, что именно будет необратимо.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li><kbd>Esc</kbd> <kbd>Esc</kbd> отматывает и файлы, и разговор — это быстрее и чище, чем «верни».</li>
+<li>Команды терминала возврат не отменяет: для них — git и предупреждение заранее.</li>
+<li>Сессиям стоит давать имена: тогда к ним можно вернуться.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Academy: «Управление длинными сессиями»</a> — 6 минут; меню возврата и пересказ части разговора.</li>
+<li><a href="https://code.claude.com/docs/en/checkpointing">Документация: контрольные точки</a>.</li>
+<li><a href="https://code.claude.com/docs/en/cli-reference">Документация: параметры запуска</a> — <code>--continue</code>, <code>--resume</code>, <code>--name</code>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-context.html">← Контекст: рабочий стол, который кончается</a><a class="next" href="cc-modes.html">Дальше: Режимы, модель и усилие →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

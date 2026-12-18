@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запрос изнутри · Claude Platform</title>
+<meta name="description" content="Вы увидите, из чего состоит один запрос к модели и за что именно берут деньги.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cp-request" data-course="platform">
+<p class="eyebrow"><a href="index.html#platform">Claude Platform</a> · Деньги и устройство · урок 2 из 10 · 12 мин</p>
+<h1>Запрос изнутри</h1>
+<p class="lead">Вы увидите, из чего состоит один запрос к модели и за что именно берут деньги.</p>
+<p class="hook">В чате кажется, что Claude помнит разговор. По API видно, как на самом деле: он не помнит ничего. Каждый раз ему присылают всё заново.</p>
+
+<h2>Из чего состоит запрос</h2>
+<p>Программа отправляет модели одно письмо. В нём:</p>
+<div class="tw"><table>
+<tr><th>Часть</th><th>Что это</th><th>Пример из наших ботов</th></tr>
+<tr><td>Модель</td><td>Кому письмо.</td><td>лёгкая для находок, средняя для газеты</td></tr>
+<tr><td>Системная инструкция</td><td>Роль и правила: кто ты, как отвечать.</td><td>«Ты секретарь-партнёр, не надсмотрщик…»</td></tr>
+<tr><td>Сообщения</td><td>Разговор: реплики человека и прежние ответы модели.</td><td>текст находки, фото, расшифровка голоса</td></tr>
+<tr><td>Инструменты</td><td>Что модели разрешено вызывать.</td><td>веб-поиск</td></tr>
+<tr><td>Потолок ответа</td><td>Сколько токенов можно написать, не больше.</td><td>от 1 000 до 20 000</td></tr>
+</table></div>
+<p>В ответ приходит текст (или заполненная карточка), <b>причина остановки</b> и <b>счётчик</b>: сколько токенов вошло и сколько вышло.</p>
+
+<h2>Три следствия</h2>
+<p><b>Памяти нет.</b> Чтобы разговор продолжался, программа сама хранит его и с каждым новым вопросом отправляет целиком. Десятая реплика оплачивается вместе с девятью предыдущими. Поэтому длинные разговоры дорожают не по прямой, а всё круче.</p>
+<p><b>Выход дороже входа.</b> У всех моделей написанный токен стоит в пять раз дороже прочитанного. Просить «коротко» — прямая экономия.</p>
+<p><b>Причину остановки надо читать.</b> «Закончил мысль» и «упёрся в потолок» — разные исходы. Во втором случае ответ оборван на полуслове. В мастерской это однажды случилось: потолка в 6 000 токенов не хватило на заказ из шестнадцати позиций, и его подняли до 20 000.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>За 18 дней декабря бот находок и новостей отправил моделям <b>2,45 млн</b> токенов и получил в ответ <b>135 тысяч</b>: вход больше выхода в восемнадцать раз. Значит, у нас деньги уходят в основном на то, что модель <em>читает</em>: длинные инструкции, списки новостей, найденные страницы. Экономить имеет смысл там — об этом урок <a href="cp-caching.html">про кэш</a>.</p>
+</div>
+
+<h2>Русский текст и токены</h2>
+<p>Токен — не слово и не буква. Английское слово — обычно один-два токена, русское — заметно больше. Одна и та же инструкция по-русски обходится дороже, чем по-английски. При наших объёмах это центы, и ясность для вас важнее; но для инструкции на двадцать страниц, которая уходит с каждым запросом, разница становится видимой.</p>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<pre class="copy">Возьми последний запрос бота находок из журнала расходов и покажи мне простыми словами, из чего он состоял: сколько токенов заняла системная инструкция, сколько — сама находка, сколько — найденное поиском, сколько — ответ. Какая часть одинакова у всех запросов дня? Какая причина остановки была у запросов за последний месяц и были ли оборванные ответы?</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Модель ничего не помнит: историю хранит и пересылает программа.</li>
+<li>Счёт — за прочитанное и за написанное; написанное впятеро дороже.</li>
+<li>У каждого ответа есть причина остановки, и «упёрся в потолок» — это ошибка, а не ответ.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://academy.claude.com/courses/claude-platform-101/your-first-api-call">Academy: «Первый запрос к API»</a> — 5 минут.</li>
+<li><a href="https://academy.claude.com/tutorials/tokens-and-embeddings">Academy: «Токены»</a> — почему одни тексты дороже других.</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Документация: работа с сообщениями</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cp-vs.html">← Подписка или API</a><a class="next" href="cp-models.html">Дальше: Модель и размышление →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 18.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
