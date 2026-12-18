@@ -124,3 +124,14 @@ ol.lessons a:hover b{color:var(--accent)}
 td code{overflow-wrap:normal;word-break:normal}
 td:first-child code{white-space:nowrap}
 @media (max-width:520px){th,td{padding:8px 7px}table{font-size:15px}}
+
+/* пример-образец (не для копирования) */
+.ex{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cool);border-radius:8px;padding:12px 14px;font:13.5px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:10px;margin:18px 0 0}
+.doors a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.doors a:hover{border-color:var(--accent)}
+.doors b{display:block;color:var(--accent)}
+.doors span{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.ex.exb{white-space:normal;font:14.5px/1.5 var(--f-body)}
+.ex.exb p{margin:0 0 8px}.ex.exb p:last-child{margin:8px 0 0}
+.ex.exb table{font-size:14px}.ex.exb td,.ex.exb th{overflow-wrap:anywhere}
