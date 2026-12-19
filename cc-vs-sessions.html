@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Несколько разговоров и история · Claude Code</title>
+<meta name="description" content="Вы будете вести несколько тем во вкладках и знать, где искать вчерашний разговор и когда он исчезнет.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <a href="growth.html">Развитие</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-vs-sessions" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Рабочее место: VS Code · урок 8 из 21 · 10 мин</p>
+<h1>Несколько разговоров и история</h1>
+<p class="lead">Вы будете вести несколько тем во вкладках и знать, где искать вчерашний разговор и когда он исчезнет.</p>
+<p class="hook">Вчера в одном разговоре обсуждали курсы и заодно новое рабочее место. Сегодня вспомнили — а где тот разговор? Если он был в другой папке, список его не покажет. А через тридцать дней его не будет нигде.</p>
+
+<h2>Несколько разговоров сразу</h2>
+<ul>
+<li>Каждый разговор — своя вкладка: <code>Shift+Alt+Y</code>. Пока один разговор ждёт долгую сборку, во втором можно делать другое.</li>
+<li>Точки на вкладках: <b>синяя</b> — Claude ждёт вашего разрешения, <b>оранжевая</b> — закончил, пока вкладка была скрыта.</li>
+<li>Вкладку можно переименовать («Claude Code: Rename Session Tab»): «радио — корпус», «бот — сводка».</li>
+<li>Случайно закрыли — <code>Ctrl+Shift+T</code> открывает обратно.</li>
+<li><code>/fork</code> — копия разговора с той же историей: попробовать другой путь, не ломая основной.</li>
+</ul>
+
+<h2>История и где она кончается</h2>
+<ul>
+<li>Кнопка истории вверху панели показывает прошлые разговоры — <b>только той папки, которая открыта</b>. Разговор, начатый из домашней папки, не виден из папки проекта, и наоборот.</li>
+<li>Разговоры без движения 14 дней уходят в архив, через <b>30 дней</b> Claude Code удаляет их совсем — по умолчанию. Срок меняется настройкой <code>cleanupPeriodDays</code>.</li>
+<li>Важное из разговора не должно жить только в разговоре: решения — в журнал проекта, дела — в пульт. Тогда удаление истории ничего не отнимет.</li>
+</ul>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Разговоры у нас начинаются и из домашней папки, и из папок проектов. За последний месяц в домашней папке — <b>27</b> разговоров, в мастерской — <b>36</b>, всего в журналах <b>437</b> файлов. Самый старый сохранённый разговор в домашней папке — от 21 ноября: более ранние уже удалены по тридцатидневному сроку. Подсчёты для страницы «Наш профиль» тоже видят только последний месяц.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Откройте вторую вкладку разговора (<code>Shift+Alt+Y</code>) и переименуйте обе по теме.</li>
+<li>Откройте историю и проверьте, видны ли вчерашние разговоры из этой папки.</li>
+<li>Решите, сколько хранить историю, и отправьте запрос ниже.</li>
+</ol>
+<pre class="copy">Сколько дней сейчас хранятся мои разговоры Claude Code и сколько места они занимают? Покажи, как продлить срок до 365 дней, и посчитай, сколько места это займёт за год. Ничего не меняй, пока я не скажу.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Одна тема — одна вкладка с понятным названием.</li>
+<li>История видна по папкам и по умолчанию живёт 30 дней.</li>
+<li>Решения — в журналы проектов, а не только в разговор.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://code.claude.com/docs/en/vs-code-guide">Документация: как работать в панели VS Code</a> — раздел о разговорах и истории.</li>
+<li><a href="https://code.claude.com/docs/en/settings">Документация: настройки Claude Code</a> (<code>cleanupPeriodDays</code>).</li>
+<li>Урок <a href="cc-parallel.html">«Параллельная работа»</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-vs-review.html">← Видеть, что изменил Claude</a><a class="next" href="cc-vs-anywhere.html">Дальше: VS Code с любого экрана и голосом →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 19.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

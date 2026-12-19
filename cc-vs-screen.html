@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Окно под глаза и большой экран · Claude Code</title>
+<meta name="description" content="Вы разложите VS Code так, чтобы разговор, чертёж и текст читались без напряжения — на мониторе и на телевизоре.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <a href="growth.html">Развитие</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-vs-screen" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Рабочее место: VS Code · урок 5 из 21 · 10 мин</p>
+<h1>Окно под глаза и большой экран</h1>
+<p class="lead">Вы разложите VS Code так, чтобы разговор, чертёж и текст читались без напряжения — на мониторе и на телевизоре.</p>
+<p class="hook">Чертёж узла, таблица замеров и разговор с Claude — три окна, а экран один. Если разговор зажат в узкую колонку сбоку, глаза устают раньше, чем кончается работа. VS Code можно разложить под глаза и под большой экран за десять минут, и это ничего не стоит.</p>
+
+<h2>Разговор — во вкладку, а не в узкую колонку</h2>
+<p>Панель Claude не обязана жить сбоку. Её можно открыть обычной вкладкой редактора, рядом с файлом, или вынести в отдельное окно на второй экран.</p>
+<div class="tw"><table>
+<tr><th>Что</th><th>Как (Windows)</th></tr>
+<tr><td>Открыть разговор новой вкладкой</td><td><code>Shift+Alt+Y</code> или команда «Claude Code: Open in New Tab»</td></tr>
+<tr><td>Вынести в отдельное окно</td><td>команда «Claude Code: Open in New Window»</td></tr>
+<tr><td>Перейти между файлом и разговором</td><td><code>Alt+Y</code></td></tr>
+<tr><td>Оставить на экране только разговор</td><td><code>Ctrl+Alt+F</code> (режим фокуса)</td></tr>
+<tr><td>Найти слово в длинном разговоре</td><td><code>Ctrl+F</code></td></tr>
+<tr><td>Вернуться к своему прошлому запросу</td><td><code>Ctrl+Alt+↑</code> / <code>Ctrl+Alt+↓</code></td></tr>
+</table></div>
+<p>Команды набираются в палитре: <code>Ctrl+Shift+P</code>, затем первые буквы названия.</p>
+
+<h2>Крупно — только там, где нужно</h2>
+<ul>
+<li><code>Ctrl+=</code> и <code>Ctrl+-</code> — масштаб всего окна. Удобно на телевизоре: одно нажатие, и всё крупнее.</li>
+<li>Шрифт разговора отдельно от шрифта файлов: настройка <code>chat.fontSize</code>. Шрифт файлов — <code>editor.fontSize</code>. Настройки — <code>Ctrl+,</code>, в поиске набрать название.</li>
+<li>Файлы <code>.md</code> (паспорта проектов, статусы, журналы) читаются легче в просмотре: <code>Ctrl+Shift+V</code> показывает их с заголовками и таблицами, без значков разметки.</li>
+</ul>
+
+<h2>Раскладка для большого экрана</h2>
+<p>Удобная схема на 32–43 дюйма: слева — файл или картинка, о которой идёт речь, справа — разговор вкладкой. Перетащите вкладку разговора к правому краю — редактор сам разделится на две колонки. Боковую панель с файлами можно прятать <code>Ctrl+B</code>.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Из всех записей наших сессий за последний месяц (более старые журналы удалены) <b>85%</b> — из панели VS Code, это основное рабочее место. Размер шрифта и раскладка хранятся на вашем компьютере, а не на сервере, поэтому по журналам их не посчитать. Зато видно другое: в запросах <b>116</b> картинок — чертежи, снимки экрана, фото плат. Им нужен крупный экран не меньше, чем тексту.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Нажмите <code>Shift+Alt+Y</code> — разговор откроется вкладкой. Перетащите её к правому краю.</li>
+<li>Откройте слева паспорт проекта и нажмите <code>Ctrl+Shift+V</code>.</li>
+<li>Подберите <code>Ctrl+=</code> так, чтобы текст читался без напряжения с обычного расстояния.</li>
+<li>Если хочется закрепить раскладку, отправьте Claude запрос ниже.</li>
+</ol>
+<pre class="copy">Подскажи, какие строки добавить в мои пользовательские настройки VS Code, чтобы шрифт разговора с Claude был 16, шрифт файлов 15, а файлы .md открывались сразу в просмотре. Покажи готовый кусок настроек и скажи, где его вставить. Ничего не меняй сам.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Разговор — вкладкой рядом с файлом, а не узкой колонкой.</li>
+<li>Масштаб окна, шрифт разговора и шрифт файлов настраиваются отдельно.</li>
+<li><code>Ctrl+Shift+V</code> превращает служебный файл в читаемую страницу.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://code.claude.com/docs/en/vs-code">Документация: Claude Code в VS Code</a>, <a href="https://code.claude.com/docs/en/vs-code-settings">настройки и сочетания клавиш</a>.</li>
+<li><a href="https://code.visualstudio.com/docs/getstarted/userinterface">VS Code: устройство окна</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-task.html">← Постановка задачи: дайте способ проверить</a><a class="next" href="cc-vs-context.html">Дальше: Показать место, а не описывать его →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 19.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

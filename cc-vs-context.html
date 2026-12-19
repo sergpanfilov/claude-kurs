@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Показать место, а не описывать его · Claude Code</title>
+<meta name="description" content="Вы научитесь одним нажатием передавать Claude нужный файл, строки, вывод терминала и картинку.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <a href="growth.html">Развитие</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-vs-context" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Рабочее место: VS Code · урок 6 из 21 · 12 мин</p>
+<h1>Показать место, а не описывать его</h1>
+<p class="lead">Вы научитесь одним нажатием передавать Claude нужный файл, строки, вывод терминала и картинку.</p>
+<p class="hook">«В статусе проекта висит устаревший пункт про замер — убери». Claude начинает искать: какой проект, какой файл, какая строка. А можно открыть файл, выделить строку и сказать «вот это — сделано вчера». Показать быстрее, чем описать.</p>
+
+<h2>Четыре способа показать место</h2>
+<div class="tw"><table>
+<tr><th>Что показать</th><th>Как</th><th>Что увидит Claude</th></tr>
+<tr><td>Файл или папку</td><td>в запросе набрать <code>@</code> и начало имени, выбрать из списка</td><td><code>@STATUS.md</code></td></tr>
+<tr><td>Несколько строк</td><td>выделить строки в файле и нажать <code>Alt+K</code></td><td><code>@STATUS.md#14-16</code></td></tr>
+<tr><td>Вывод терминала</td><td><code>@terminal:</code> и имя терминала</td><td>последние команды и их ответ</td></tr>
+<tr><td>Картинку</td><td>вставить снимок экрана в поле запроса (<code>Ctrl+V</code>)</td><td>саму картинку</td></tr>
+</table></div>
+<p>Ещё проще: Claude по умолчанию видит файл, открытый в редакторе, и выделенный в нём текст. Под полем запроса тогда написано, сколько строк выделено. Выделили строку, написали «это устарело» — и он знает, о чём речь.</p>
+<p>Из списка файлов слева тоже можно: правый щелчок по файлу → «Claude Code: Add to Chat».</p>
+
+<h2>Было и стало</h2>
+<div class="tw"><table>
+<tr><th>Как было</th><th>Как можно</th></tr>
+<tr><td>«В мастерской в статусе радио пункт про замер энкодера — его же сделали вчера». Claude ищет по пяти файлам и переспрашивает.</td><td>Открыть статус, выделить пункт, <code>Alt+K</code>: «сделано вчера, замеры в таблице — убери и найди, почему остался».</td></tr>
+<tr><td>«На сайте внизу какая-то ошибка красным».</td><td>Снимок экрана — в поле запроса. Claude видит ту же ошибку, что и вы.</td></tr>
+<tr><td>«Посмотри последнюю ошибку сборки».</td><td><code>@terminal:</code> — и текст ошибки уже в запросе.</td></tr>
+</table></div>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Из <b>2112</b> наших запросов за последний месяц выделенный текст был приложен <b>6</b> раз, открытый файл — <b>28</b> раз, ссылка через <code>@</code> — ни разу. Картинки, наоборот, — <b>116</b> раз: показывать мы умеем, но только снимками. Мы почти всегда описываем место словами, а Claude потом тратит время и лимит на поиск.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Откройте файл статуса любого проекта и выделите один пункт.</li>
+<li>Нажмите <code>Alt+K</code> — в поле запроса появится ссылка на строки.</li>
+<li>Допишите запрос ниже и отправьте.</li>
+</ol>
+<pre class="copy">Этот пункт ещё актуален? Проверь по файлам проекта, сделано ли это уже. Если сделано — скажи, где это записано, и предложи, как пункт переписать или убрать. Сам не правь.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Выделить и нажать <code>Alt+K</code> быстрее, чем описать словами.</li>
+<li><code>@</code> — файл, <code>@terminal:</code> — вывод команды, <code>Ctrl+V</code> — картинка.</li>
+<li>Чем точнее показано место, тем меньше Claude ищет и тем меньше тратит лимита.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://code.claude.com/docs/en/vs-code-guide">Документация: как работать в панели VS Code</a> — раздел о контексте.</li>
+<li>Урок <a href="cc-task.html">«Постановка задачи»</a> — показать место плюс дать способ проверить.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-vs-screen.html">← Окно под глаза и большой экран</a><a class="next" href="cc-vs-review.html">Дальше: Видеть, что изменил Claude →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 19.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

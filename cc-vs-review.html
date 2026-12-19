@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Видеть, что изменил Claude · Claude Code</title>
+<meta name="description" content="Вы увидите каждую правку зелёным и красным, обсудите план до начала работы и вернёте неудачный поворот.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <a href="growth.html">Развитие</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-vs-review" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Рабочее место: VS Code · урок 7 из 21 · 12 мин</p>
+<h1>Видеть, что изменил Claude</h1>
+<p class="lead">Вы увидите каждую правку зелёным и красным, обсудите план до начала работы и вернёте неудачный поворот.</p>
+<p class="hook">Claude пишет «готово, поправил три файла». Что именно он поменял? Обычно мы верим на слово и смотрим на результат. Но VS Code умеет показать каждую правку зелёным и красным — и вернуть всё назад, если поворот был неудачный.</p>
+
+<h2>Где видны правки</h2>
+<div class="tw"><table>
+<tr><th>Что</th><th>Как</th><th>Когда пригодится</th></tr>
+<tr><td>Все правки за разговор</td><td>команда «Claude Code: Review Session Changes»</td><td>в конце работы: что изменилось, одним списком</td></tr>
+<tr><td>Несохранённое в проекте</td><td>панель «Source Control», <code>Ctrl+Shift+G</code></td><td>что ещё не сохранено в git; щелчок по файлу — разница «было / стало»</td></tr>
+<tr><td>Правку до того, как она сделана</td><td>режим «Manual»: каждая правка открывается сравнением, кнопки «Accept» / «Reject»</td><td>для важных файлов: договоры, деньги, правила</td></tr>
+<tr><td>Вернуть код назад</td><td>навести мышь на свой прошлый запрос → изогнутая стрелка → «Rewind code to here»</td><td>Claude ушёл не туда: файлы возвращаются к тому моменту</td></tr>
+</table></div>
+<p>Сравнение в режиме «Manual» не сохраняйте и не закрывайте, пока не нажали «Yes» или «No» в разговоре: сохранение может случайно принять правку, а закрытие — потерять ваши исправления в ней.</p>
+
+<h2>План, который можно править на полях</h2>
+<p><code>/plan</code> и описание задачи — Claude сначала составляет план и ничего не трогает. План открывается в редакторе отдельным документом. На нём можно оставить замечания прямо у нужной строки, а потом в разговоре сказать «учти замечания» или «делай». Так большие переделки обсуждаются до того, как случились.</p>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Почти всё время мы работаем в режиме «Auto»: Claude делает сам, а отдельная модель проверяет опасные действия. Этот режим удобен и правильный по умолчанию. Но план-режим за последний месяц включался <b>2</b> раза, а возврат кода назад — ни разу. Проверка у нас обычно идёт по результату и по журналу CHANGELOG, а не по самим правкам.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>В конце следующей рабочей сессии выполните «Claude Code: Review Session Changes» и пролистайте правки.</li>
+<li>Нажмите <code>Ctrl+Shift+G</code> — видно, что ещё не сохранено в git.</li>
+<li>Для следующей большой переделки начните с запроса ниже.</li>
+</ol>
+<pre class="copy">/plan Разбери, что нужно поменять, и составь план по шагам: какие файлы, что в каждом, чем проверим результат. Ничего не меняй, пока я не оставлю замечания и не скажу «делай».</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>«Review Session Changes» — все правки разговора одним списком.</li>
+<li><code>Ctrl+Shift+G</code> — что не сохранено в git.</li>
+<li>Большую переделку — через <code>/plan</code> с замечаниями на полях; неудачный поворот — «Rewind code to here».</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://code.claude.com/docs/en/vs-code-guide">Документация: как работать в панели VS Code</a> — разделы о правках и режимах.</li>
+<li>Уроки <a href="cc-rewind.html">«Возврат назад»</a> и <a href="cc-modes.html">«Режимы, модель и усилие»</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-vs-context.html">← Показать место, а не описывать его</a><a class="next" href="cc-vs-sessions.html">Дальше: Несколько разговоров и история →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 19.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

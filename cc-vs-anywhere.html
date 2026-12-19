@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VS Code с любого экрана и голосом · Claude Code</title>
+<meta name="description" content="Вы откроете то же рабочее место из браузера на любом устройстве и попробуете диктовку.">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-page="lesson">
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html">Claude: курсы</a>
+  <nav class="tools">
+    <a href="index.html#code">Claude Code</a>
+    <a href="index.html#platform">Platform</a>
+    <a href="profile.html">Наш профиль</a>
+    <a href="growth.html">Развитие</a>
+    <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
+  </nav>
+</header>
+<main class="lesson" data-id="cc-vs-anywhere" data-course="code">
+<p class="eyebrow"><a href="index.html#code">Claude Code</a> · Рабочее место: VS Code · урок 9 из 21 · 12 мин</p>
+<h1>VS Code с любого экрана и голосом</h1>
+<p class="lead">Вы откроете то же рабочее место из браузера на любом устройстве и попробуете диктовку.</p>
+<p class="hook">Почти вся работа идёт в окне VS Code, а считают в нём не компьютер перед вами, а сервер и Claude. Компьютер только показывает окно и принимает ввод. Значит, рабочим местом может стать любой экран с браузером — и голос вместо половины клавиатуры.</p>
+
+<h2>Три способа открыть то же рабочее место</h2>
+<div class="tw"><table>
+<tr><th>Способ</th><th>Что нужно перед вами</th><th>Особенности</th></tr>
+<tr><td>VS Code на компьютере, подключённый к серверу</td><td>компьютер с VS Code</td><td>так мы работаем сейчас; всё выполняется на сервере</td></tr>
+<tr><td>VS Code в браузере (code-server на сервере)</td><td>любой браузер: мини-ПК, планшет, телевизор</td><td>только по HTTPS — иначе панель Claude пустая; адрес только в закрытой сети, вход по паролю</td></tr>
+<tr><td>Терминал</td><td>любое окно терминала</td><td>всё новое появляется здесь первым; панель и терминал делят историю и настройки</td></tr>
+</table></div>
+<p>В браузере часть сочетаний клавиш забирает сам браузер. Если сочетание не срабатывает — откройте ту же команду через палитру <code>Ctrl+Shift+P</code>.</p>
+
+<h2>Голос</h2>
+<ul>
+<li>В панели Claude есть диктовка: <code>Ctrl+D</code>, когда курсор в разговоре. Нужен вход через аккаунт claude.ai.</li>
+<li>Для диктовки важнее всего микрофон у рта: гарнитура со штангой слышит вас вполголоса и не слышит комнату.</li>
+<li>Своя кнопка «говорю» — пульт или маленькая клавиатура — превращает диктовку в одно нажатие.</li>
+</ul>
+
+<h2>Что покупать для такого рабочего места</h2>
+<ol>
+<li>Экран: 4K, 32–43 дюйма, 60 Гц.</li>
+<li>Гарнитура с микрофоном на штанге, лучше со своим USB-приёмником.</li>
+<li>Удобная клавиатура с подсветкой, которая переключается между несколькими устройствами.</li>
+<li>Коробка перед экраном — последней и самой простой: ей нужен только браузер.</li>
+</ol>
+
+<div class="box now">
+<h3>Как у нас сейчас</h3>
+<p>Основное место — VS Code на настольном компьютере, подключённый к серверу (<b>85%</b> записей сессий). На телевизоре работает терминал с голосовым вводом с пульта. VS Code в браузере поставлен 19 декабря и проверен: панель Claude открывается по HTTPS.</p>
+</div>
+
+<div class="box try">
+<h3>Попробуйте за 10 минут</h3>
+<ol>
+<li>Откройте VS Code в браузере на другом устройстве — планшете или телевизоре.</li>
+<li>Откройте папку проекта и разговор Claude в ней.</li>
+<li>Нажмите <code>Ctrl+D</code> в поле запроса и наговорите задачу; проверьте, понимает ли диктовка русский.</li>
+</ol>
+<pre class="copy">Я сейчас работаю из браузера на другом устройстве. Покажи, что видишь ту же папку и те же файлы, что на основном компьютере: назови последние три записи в журнале этого проекта.</pre>
+</div>
+
+<div class="box key">
+<h3>Главное</h3>
+<ul>
+<li>Мощность нужна серверу, а не устройству перед вами.</li>
+<li>VS Code в браузере работает только по HTTPS.</li>
+<li>Для голоса важнее микрофон у рта и одна кнопка, чем сама программа.</li>
+</ul>
+</div>
+
+<details class="more"><summary>Куда двигаться дальше</summary>
+<ul>
+<li><a href="https://code.claude.com/docs/en/vs-code">Документация: Claude Code в VS Code</a>.</li>
+<li><a href="https://coder.com/docs/code-server">code-server: VS Code в браузере</a>.</li>
+<li><a href="https://code.visualstudio.com/docs/remote/remote-overview">VS Code: работа с удалённым компьютером</a>.</li>
+<li>Урок <a href="cc-surfaces.html">«Где работает Claude»</a>.</li>
+</ul>
+</details>
+
+<div class="done-row"><button type="button" id="doneBtn" class="primary">Отметить урок пройденным</button><span id="doneNote"></span></div>
+<nav class="pager"><a class="prev" href="cc-vs-sessions.html">← Несколько разговоров и история</a><a class="next" href="cc-memory.html">Дальше: Память и правила: CLAUDE.md →</a></nav>
+</main>
+
+<footer class="foot">
+  <p>Курсы собраны 19.12.2026 по официальной документации и материалам Anthropic Academy; факты о продуктах сверены в этот день и со временем устаревают — у каждого урока есть ссылки на первоисточник.</p>
+  <p>Неофициальный учебный материал. Claude и Claude Code — продукты Anthropic.</p>
+</footer>
+</div>
+<script src="course-data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
