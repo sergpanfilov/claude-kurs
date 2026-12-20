@@ -25,7 +25,7 @@
     <button type="button" id="themeBtn" aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема">◐</button>
   </nav>
 </header>
-<main class="lesson" data-id="cc-review" data-course="code">
+<main class="lesson" data-id="cc-review" data-course="code" data-rev="2026-12-20T12:08:29+01:00">
 <p class="eyebrow"><a href="index.html#code">Claude Code</a> · Больше рук и больше глаз · урок 15 из 21 · 10 мин</p>
 <h1>Проверка работы</h1>
 <p class="lead">Вы начнёте заказывать независимую проверку сделанного одной командой — до того, как ошибку найдёте вы сами.</p>
@@ -37,7 +37,7 @@
 <h2>Четыре готовые команды</h2>
 <div class="tw"><table>
 <tr><th>Команда</th><th>Что делает</th></tr>
-<tr><td><code>/diff</code></td><td>Показывает, что изменилось в файлах. Начинать с этого, а не с рассказа Claude о сделанном.</td></tr>
+<tr><td><code>/diff</code></td><td>Показывает, что изменилось в файлах. Начинать с этого, а не с рассказа Claude о сделанном. Это команда терминала; в VS Code то же даёт палитра команд (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) → <b>Claude Code: Review Session Changes</b>, но правок, сделанных командами терминала, она не покажет.</td></tr>
 <tr><td><code>/code-review</code></td><td>Независимая проверка изменений на ошибки. Уровень задаётся словом: <code>low</code>, <code>medium</code>, <code>high</code>. С добавкой <code>--fix</code> найденное сразу исправляется.</td></tr>
 <tr><td><code>/security-review</code></td><td>Проверка на дыры в безопасности: открытые порты, секреты в файлах, доверие к чужому вводу.</td></tr>
 <tr><td><code>/simplify</code></td><td>Ищет, что можно упростить, не меняя поведения.</td></tr>
@@ -62,7 +62,7 @@
 <div class="box try">
 <h3>Попробуйте за 10 минут</h3>
 <ol>
-<li>В конце следующей работы, до коммита, введите <code>/code-review</code>.</li>
+<li>В конце следующей работы, до коммита, введите <code>/code-review</code> в поле запроса панели Claude.</li>
 <li>Для службы, которая слушает порт или принимает сообщения, — ещё и <code>/security-review</code>.</li>
 <li>Затем отправьте запрос ниже.</li>
 </ol>

@@ -30,6 +30,9 @@
   });
 
   var done = load();
+  // отметка действует, только если поставлена после последней значимой правки урока (rev в course.json)
+  function isDone(id, rev) { return !!done[id] && (!rev || done[id] >= Date.parse(rev)); }
+  function staled(id, rev) { return !!done[id] && !!rev && done[id] < Date.parse(rev); }
 
   // урок
   var lesson = document.querySelector('main.lesson[data-id]');
@@ -37,12 +40,14 @@
     var id = lesson.getAttribute('data-id'), btn = document.getElementById('doneBtn'), note = document.getElementById('doneNote');
     var paint = function () {
       var list = (window.CK_COURSES || {})[lesson.getAttribute('data-course')] || [];
-      var n = list.filter(function (l) { return done[l.id]; }).length;
-      if (done[id]) { btn.textContent = '✓ Пройден (нажмите, чтобы снять)'; btn.classList.add('is-done'); }
+      var rev = lesson.getAttribute('data-rev');
+      var n = list.filter(function (l) { return isDone(l.id, l.rev); }).length;
+      if (isDone(id, rev)) { btn.textContent = '✓ Пройден (нажмите, чтобы снять)'; btn.classList.add('is-done'); }
       else { btn.textContent = 'Отметить урок пройденным'; btn.classList.remove('is-done'); }
-      note.textContent = list.length ? 'Пройдено ' + n + ' из ' + list.length : '';
+      note.textContent = (staled(id, rev) ? 'Урок заметно изменён после вашей отметки — пройдите его ещё раз. ' : '') +
+        (list.length ? 'Пройдено ' + n + ' из ' + list.length : '');
     };
-    btn.addEventListener('click', function () { if (done[id]) delete done[id]; else done[id] = Date.now(); save(done); paint(); });
+    btn.addEventListener('click', function () { if (isDone(id, lesson.getAttribute('data-rev'))) delete done[id]; else done[id] = Date.now(); save(done); paint(); });
     try { localStorage.setItem('ck-last', id); } catch (e) {}
     paint();
   }
@@ -50,7 +55,9 @@
   // главная
   if (document.body.getAttribute('data-page') === 'index') {
     Array.prototype.forEach.call(document.querySelectorAll('ol.lessons li'), function (li) {
-      if (done[li.getAttribute('data-id')]) li.classList.add('done');
+      var lid = li.getAttribute('data-id'), lrev = li.getAttribute('data-rev');
+      if (isDone(lid, lrev)) li.classList.add('done');
+      else if (staled(lid, lrev)) li.classList.add('stale');
     });
     Array.prototype.forEach.call(document.querySelectorAll('section.course'), function (sec) {
       var el = sec.querySelector('.cdone');

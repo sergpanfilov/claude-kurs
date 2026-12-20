@@ -105,6 +105,8 @@ ol.lessons a:hover b{color:var(--accent)}
 .ll{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
 .tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .tags i{font-style:normal}
+.tags i.upd{display:none;color:var(--accent, #b4532a);font-weight:600}
+ol.lessons li.stale .tags i.upd{display:inline}
 .gap{border-radius:999px;padding:2px 9px}
 .gap.g0{background:var(--accent-soft);color:var(--accent)}
 .gap.g1{background:var(--warn-soft);color:var(--warn)}
