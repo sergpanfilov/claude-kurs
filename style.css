@@ -137,3 +137,13 @@ td:first-child code{white-space:nowrap}
 .ex.exb{white-space:normal;font:14.5px/1.5 var(--f-body)}
 .ex.exb p{margin:0 0 8px}.ex.exb p:last-child{margin:8px 0 0}
 .ex.exb table{font-size:14px}.ex.exb td,.ex.exb th{overflow-wrap:anywhere}
+.fb{margin:28px 0 8px;padding:18px 20px;border:1px solid var(--line, #ddd);border-radius:14px}
+.fb h3{margin:0 0 10px;font-size:17px}
+.fb-stars{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.fb-stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line, #ccc);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.fb-stars button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fb-scale{color:var(--muted);font-size:13.5px;margin-left:4px}
+.fb textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line, #ccc);background:transparent;color:inherit;font:inherit;font-size:15px;resize:vertical}
+.fb-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.fb-row button{padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;cursor:pointer}
+#fbNote{color:var(--muted);font-size:14.5px}

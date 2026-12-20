@@ -50,6 +50,31 @@
     btn.addEventListener('click', function () { if (isDone(id, lesson.getAttribute('data-rev'))) delete done[id]; else done[id] = Date.now(); save(done); paint(); });
     try { localStorage.setItem('ck-last', id); } catch (e) {}
     paint();
+
+    // оценка и отзыв: уходят в службу пульта (только из домашней сети), там — в PULT-INBOX.md курса
+    var fb = document.getElementById('fb');
+    if (fb) {
+      var rating = null, stars = fb.querySelectorAll('.fb-stars button'), fbNote = document.getElementById('fbNote');
+      var mine = {}; try { mine = JSON.parse(localStorage.getItem('ck-fb') || '{}'); } catch (e) {}
+      var pick = function (r) { rating = r; Array.prototype.forEach.call(stars, function (s) { s.classList.toggle('on', +s.getAttribute('data-r') === r); }); };
+      Array.prototype.forEach.call(stars, function (s) { s.addEventListener('click', function () { var r = +s.getAttribute('data-r'); pick(rating === r ? null : r); }); });
+      if (mine[id]) fbNote.textContent = 'Вы уже отправляли отзыв ' + mine[id].d + (mine[id].r ? ' (оценка ' + mine[id].r + ')' : '') + '. Можно отправить ещё.';
+      document.getElementById('fbSend').addEventListener('click', function () {
+        var text = document.getElementById('fbText').value.trim();
+        if (!rating && !text) { fbNote.textContent = 'Поставьте оценку или напишите пару слов.'; return; }
+        fbNote.textContent = 'Отправляю…';
+        fetch('https://home.belhome.cc/api/feedback', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Kurs': '1'},
+          body: JSON.stringify({lesson: id, rating: rating, text: text})})
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j.ok) { fbNote.textContent = 'Не отправлено: ' + j.error; return; }
+            var d = new Date(); mine[id] = {r: rating, d: ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2)};
+            try { localStorage.setItem('ck-fb', JSON.stringify(mine)); } catch (e) {}
+            document.getElementById('fbText').value = ''; pick(null);
+            fbNote.textContent = '✓ Отправлено. Спасибо!';
+          }, function () { fbNote.textContent = 'Не отправлено: отзывы принимаются только из домашней сети автора курса.'; });
+      });
+    }
   }
 
   // главная
